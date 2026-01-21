@@ -1,1 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroBet - Friend Betting App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 390px;
+            min-height: 700px;
+            background: #0f0f1a;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .notch {
+            width: 150px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 100;
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            padding: 0 20px 100px;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .screen.slide-out {
+            transform: translateX(-20px);
+            opacity: 0;
+        }
+
+        /* Header */
+        .header {
+            padding: 15px 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header-back {
+            background: none;
+            border: none;
+            color: #6c5ce7;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 0;
+        }
+
+        .header-back:hover {
+            color: #a29bfe;
+        }
+
+        .header-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Bet Cards */
+        .bet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bet-card {
+            background: linear-gradient(135deg, #1e1e30 0%, #252540 100%);
+            border-radius: 16px;
+            padding: 18px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+
+        .bet-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.2);
+        }
+
+        .bet-card:active {
+            transform: scale(0.98);
+        }
+
+        .bet-title {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .bet-participants {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .participant {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .avatar.yes {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+
+        .avatar.no {
+            background: linear-gradient(135deg, #e17055, #d63031);
+        }
+
+        .participant-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .participant-name {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .participant-pick {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .bet-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bet-status.active {
+            background: rgba(108, 92, 231, 0.2);
+            color: #a29bfe;
+        }
+
+        .bet-status.resolved {
+            background: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+        }
+
+        .bet-status.resolved.no-won {
+            background: rgba(225, 112, 85, 0.2);
+            color: #e17055;
+        }
+
+        /* Create Button */
+        .fab {
+            position: absolute;
+            bottom: 30px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 50;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(108, 92, 231, 0.5);
+        }
+
+        .fab:active {
+            transform: scale(0.95);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #888;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            background: #1e1e30;
+            border: 2px solid #2d2d45;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+
+        .form-input::placeholder {
+            color: #555;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e17055, #d63031);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #2d2d45;
+            color: #fff;
+        }
+
+        /* Detail Screen */
+        .detail-question {
+            background: linear-gradient(135deg, #1e1e30 0%, #252540 100%);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+
+        .detail-question h2 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .detail-status {
+            margin-bottom: 8px;
+        }
+
+        .sides-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .side-card {
+            flex: 1;
+            padding: 20px 16px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .side-card.yes {
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.15), rgba(0, 206, 201, 0.1));
+            border: 2px solid rgba(0, 184, 148, 0.3);
+        }
+
+        .side-card.no {
+            background: linear-gradient(135deg, rgba(225, 112, 85, 0.15), rgba(214, 48, 49, 0.1));
+            border: 2px solid rgba(225, 112, 85, 0.3);
+        }
+
+        .side-card.winner {
+            box-shadow: 0 0 20px rgba(0, 184, 148, 0.3);
+        }
+
+        .side-card.winner.no {
+            box-shadow: 0 0 20px rgba(225, 112, 85, 0.3);
+        }
+
+        .side-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .side-card.yes .side-label {
+            color: #00b894;
+        }
+
+        .side-card.no .side-label {
+            color: #e17055;
+        }
+
+        .side-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .side-card.yes .side-avatar {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+
+        .side-card.no .side-avatar {
+            background: linear-gradient(135deg, #e17055, #d63031);
+        }
+
+        .side-name {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .winner-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .resolve-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .resolve-buttons .btn {
+            flex: 1;
+        }
+
+        /* Share Modal */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: #1e1e30;
+            border-radius: 24px;
+            padding: 28px;
+            margin: 20px;
+            width: calc(100% - 40px);
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .modal h3 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .modal p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .share-code {
+            background: #0f0f1a;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .share-code code {
+            color: #a29bfe;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .share-link {
+            background: #0f0f1a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+
+        .share-link a {
+            color: #6c5ce7;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #555;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bet-card {
+            animation: slideUp 0.4s ease forwards;
+        }
+
+        .bet-card:nth-child(1) { animation-delay: 0.05s; }
+        .bet-card:nth-child(2) { animation-delay: 0.1s; }
+        .bet-card:nth-child(3) { animation-delay: 0.15s; }
+        .bet-card:nth-child(4) { animation-delay: 0.2s; }
+        .bet-card:nth-child(5) { animation-delay: 0.25s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .new-bet {
+            animation: pulse 0.5s ease;
+        }
+
+        /* Toast */
+        .toast {
+            position: absolute;
+            bottom: 100px;
+            left: 20px;
+            right: 20px;
+            background: #2d2d45;
+            color: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 150;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .toast.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar */
+        .screen::-webkit-scrollbar {
+            width: 0;
+        }
+
+        .screen {
+            max-height: calc(100% - 30px);
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="notch"></div>
+
+        <!-- Bet Feed Screen -->
+        <div id="feed-screen" class="screen active">
+            <div class="header">
+                <h1>MicroBet</h1>
+            </div>
+            <div id="bet-list" class="bet-list"></div>
+            <button class="fab" onclick="showScreen('create')">+</button>
+        </div>
+
+        <!-- Create Bet Screen -->
+        <div id="create-screen" class="screen">
+            <div class="header">
+                <button class="header-back" onclick="showScreen('feed')">
+                    ← Back
+                </button>
+                <span class="header-title">Create Bet</span>
+                <span style="width: 60px;"></span>
+            </div>
+            <form id="create-form">
+                <div class="form-group">
+                    <label class="form-label">Bet Question</label>
+                    <input type="text" class="form-input" id="bet-question" placeholder="Will Marcus finish his project by Friday?" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" class="form-input" id="creator-name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Your Pick</label>
+                    <div style="display: flex; gap: 12px;">
+                        <button type="button" class="btn btn-success" id="pick-yes" onclick="selectPick('yes')" style="flex: 1; opacity: 0.5;">Yes</button>
+                        <button type="button" class="btn btn-danger" id="pick-no" onclick="selectPick('no')" style="flex: 1; opacity: 0.5;">No</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Friend's Name (opponent)</label>
+                    <input type="text" class="form-input" id="opponent-name" placeholder="Friend's name" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Bet</button>
+            </form>
+        </div>
+
+        <!-- Bet Detail Screen -->
+        <div id="detail-screen" class="screen">
+            <div class="header">
+                <button class="header-back" onclick="showScreen('feed')">
+                    ← Back
+                </button>
+                <span class="header-title">Bet Details</span>
+                <span style="width: 60px;"></span>
+            </div>
+            <div id="bet-detail-content"></div>
+        </div>
+
+        <!-- Share Modal -->
+        <div id="share-modal" class="modal-overlay">
+            <div class="modal">
+                <div class="modal-icon">✓</div>
+                <h3>Bet Created!</h3>
+                <p>Share this code with your friend to join the bet</p>
+                <div class="share-code">
+                    <code id="share-code-text">ABC123</code>
+                </div>
+                <div class="share-link">
+                    <a id="share-link-text" href="#">microbet.app/join/ABC123</a>
+                </div>
+                <button class="btn btn-primary" onclick="closeModalAndGoToFeed()">Done</button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script>
+        // App State
+        let state = {
+            bets: [
+                {
+                    id: 1,
+                    question: "Will the Lakers win tonight's game?",
+                    creator: "Alex",
+                    opponent: "Jordan",
+                    creatorPick: "yes",
+                    status: "active",
+                    winner: null
+                },
+                {
+                    id: 2,
+                    question: "Can Mike eat 20 hot wings in under 10 minutes?",
+                    creator: "Sam",
+                    opponent: "Mike",
+                    creatorPick: "no",
+                    status: "active",
+                    winner: null
+                },
+                {
+                    id: 3,
+                    question: "Will it rain this weekend?",
+                    creator: "Emma",
+                    opponent: "Chris",
+                    creatorPick: "yes",
+                    status: "resolved",
+                    winner: "yes"
+                },
+                {
+                    id: 4,
+                    question: "Is Taylor going to be late to brunch again?",
+                    creator: "Mia",
+                    opponent: "Taylor",
+                    creatorPick: "yes",
+                    status: "active",
+                    winner: null
+                }
+            ],
+            currentBetId: null,
+            selectedPick: null,
+            newBetId: null
+        };
+
+        // Helper functions
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        function generateShareCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return code;
+        }
+
+        function getYesPerson(bet) {
+            return bet.creatorPick === 'yes' ? bet.creator : bet.opponent;
+        }
+
+        function getNoPerson(bet) {
+            return bet.creatorPick === 'no' ? bet.creator : bet.opponent;
+        }
+
+        // Screen Navigation
+        function showScreen(screenName) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+
+            setTimeout(() => {
+                const targetScreen = document.getElementById(`${screenName}-screen`);
+                targetScreen.classList.add('active');
+
+                if (screenName === 'feed') {
+                    renderBetList();
+                }
+            }, 50);
+        }
+
+        // Render Functions
+        function renderBetList() {
+            const container = document.getElementById('bet-list');
+            container.innerHTML = '';
+
+            state.bets.forEach(bet => {
+                const yesPerson = getYesPerson(bet);
+                const noPerson = getNoPerson(bet);
+                const isNew = bet.id === state.newBetId;
+
+                let statusClass = bet.status;
+                let statusText = bet.status === 'active' ? 'Active' : 'Resolved';
+
+                if (bet.status === 'resolved') {
+                    statusClass = bet.winner === 'yes' ? 'resolved' : 'resolved no-won';
+                    const winnerName = bet.winner === 'yes' ? yesPerson : noPerson;
+                    statusText = `${winnerName} won!`;
+                }
+
+                const card = document.createElement('div');
+                card.className = `bet-card${isNew ? ' new-bet' : ''}`;
+                card.onclick = () => showBetDetail(bet.id);
+                card.innerHTML = `
+                    <div class="bet-title">${bet.question}</div>
+                    <div class="bet-participants">
+                        <div class="participant">
+                            <div class="avatar yes">${getInitials(yesPerson)}</div>
+                            <div class="participant-info">
+                                <span class="participant-name">${yesPerson}</span>
+                                <span class="participant-pick">Yes</span>
+                            </div>
+                        </div>
+                        <div class="participant">
+                            <div class="participant-info" style="text-align: right;">
+                                <span class="participant-name">${noPerson}</span>
+                                <span class="participant-pick">No</span>
+                            </div>
+                            <div class="avatar no">${getInitials(noPerson)}</div>
+                        </div>
+                    </div>
+                    <span class="bet-status ${statusClass}">${statusText}</span>
+                `;
+                container.appendChild(card);
+            });
+
+            // Clear new bet highlight after animation
+            if (state.newBetId) {
+                setTimeout(() => {
+                    state.newBetId = null;
+                }, 500);
+            }
+        }
+
+        function showBetDetail(betId) {
+            state.currentBetId = betId;
+            const bet = state.bets.find(b => b.id === betId);
+            if (!bet) return;
+
+            const container = document.getElementById('bet-detail-content');
+            const yesPerson = getYesPerson(bet);
+            const noPerson = getNoPerson(bet);
+
+            let statusHtml = '';
+            if (bet.status === 'resolved') {
+                const winnerName = bet.winner === 'yes' ? yesPerson : noPerson;
+                statusHtml = `<span class="bet-status resolved">${winnerName} won!</span>`;
+            } else {
+                statusHtml = '<span class="bet-status active">Active</span>';
+            }
+
+            let yesWinnerBadge = bet.winner === 'yes' ? '<div class="winner-badge">🏆 Winner</div>' : '';
+            let noWinnerBadge = bet.winner === 'no' ? '<div class="winner-badge">🏆 Winner</div>' : '';
+            let yesWinnerClass = bet.winner === 'yes' ? ' winner' : '';
+            let noWinnerClass = bet.winner === 'no' ? ' winner' : '';
+
+            let resolveHtml = '';
+            if (bet.status === 'active') {
+                resolveHtml = `
+                    <div style="margin-top: 24px;">
+                        <p style="color: #888; font-size: 14px; text-align: center; margin-bottom: 16px;">
+                            As the bet creator, resolve when you know the outcome
+                        </p>
+                        <div class="resolve-buttons">
+                            <button class="btn btn-success" onclick="resolveBet('yes')">Yes Won</button>
+                            <button class="btn btn-danger" onclick="resolveBet('no')">No Won</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="detail-question">
+                    <h2>${bet.question}</h2>
+                    <div class="detail-status">${statusHtml}</div>
+                </div>
+                <div class="sides-container">
+                    <div class="side-card yes${yesWinnerClass}">
+                        <div class="side-label">Yes</div>
+                        <div class="side-avatar">${getInitials(yesPerson)}</div>
+                        <div class="side-name">${yesPerson}</div>
+                        ${yesWinnerBadge}
+                    </div>
+                    <div class="side-card no${noWinnerClass}">
+                        <div class="side-label">No</div>
+                        <div class="side-avatar">${getInitials(noPerson)}</div>
+                        <div class="side-name">${noPerson}</div>
+                        ${noWinnerBadge}
+                    </div>
+                </div>
+                ${resolveHtml}
+            `;
+
+            showScreen('detail');
+        }
+
+        function resolveBet(winner) {
+            const bet = state.bets.find(b => b.id === state.currentBetId);
+            if (!bet) return;
+
+            bet.status = 'resolved';
+            bet.winner = winner;
+
+            const winnerName = winner === 'yes' ? getYesPerson(bet) : getNoPerson(bet);
+            showToast(`${winnerName} wins the bet!`);
+
+            // Re-render detail view
+            showBetDetail(state.currentBetId);
+        }
+
+        // Create Bet Form
+        function selectPick(pick) {
+            state.selectedPick = pick;
+            document.getElementById('pick-yes').style.opacity = pick === 'yes' ? '1' : '0.5';
+            document.getElementById('pick-no').style.opacity = pick === 'no' ? '1' : '0.5';
+        }
+
+        document.getElementById('create-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!state.selectedPick) {
+                showToast('Please select Yes or No');
+                return;
+            }
+
+            const question = document.getElementById('bet-question').value;
+            const creator = document.getElementById('creator-name').value;
+            const opponent = document.getElementById('opponent-name').value;
+
+            const newBet = {
+                id: Date.now(),
+                question: question,
+                creator: creator,
+                opponent: opponent,
+                creatorPick: state.selectedPick,
+                status: 'active',
+                winner: null
+            };
+
+            state.bets.unshift(newBet);
+            state.newBetId = newBet.id;
+
+            // Generate share code
+            const shareCode = generateShareCode();
+            document.getElementById('share-code-text').textContent = shareCode;
+            document.getElementById('share-link-text').textContent = `microbet.app/join/${shareCode}`;
+            document.getElementById('share-link-text').href = `#${shareCode}`;
+
+            // Show modal
+            document.getElementById('share-modal').classList.add('active');
+
+            // Reset form
+            this.reset();
+            state.selectedPick = null;
+            document.getElementById('pick-yes').style.opacity = '0.5';
+            document.getElementById('pick-no').style.opacity = '0.5';
+        });
+
+        function closeModalAndGoToFeed() {
+            document.getElementById('share-modal').classList.remove('active');
+            setTimeout(() => {
+                showScreen('feed');
+            }, 300);
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 2500);
+        }
+
+        // Initialize
+        renderBetList();
+    </script>
+</body>
+</html>
