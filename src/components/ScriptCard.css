@@ -1,0 +1,131 @@
+.script-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.script-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.script-card-header:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.script-card-info {
+  flex: 1;
+}
+
+.script-card-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-primary);
+}
+
+.script-card-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.script-card-chevron {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  transition: transform var(--transition-fast);
+}
+
+.script-card-chevron--expanded {
+  transform: rotate(180deg);
+}
+
+.script-card-content {
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+  border-top: 1px solid var(--color-border-light);
+  background-color: var(--color-bg-tertiary);
+}
+
+.script-card-placeholders {
+  padding-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.script-card-section-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.script-card-fields {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+@media (min-width: 640px) {
+  .script-card-fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.script-card-scripts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.script-card-script {
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+}
+
+.script-card-script-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.script-card-script-header .btn-icon {
+  padding: var(--spacing-xs);
+}
+
+.script-card-script-header .btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.script-card-script-subject {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.script-card-script-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.script-card-script-text--email {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.script-card-use-btn {
+  width: 100%;
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+}
