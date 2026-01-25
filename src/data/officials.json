@@ -1,0 +1,2026 @@
+{
+  "officials": [
+    {
+      "id": "al-gov",
+      "name": "Kay Ivey",
+      "office": "Governor",
+      "state": "AL",
+      "party": "R",
+      "phone": "(334) 242-7100",
+      "website": "https://governor.alabama.gov",
+      "address": "Alabama State Capitol, 600 Dexter Avenue, Montgomery, AL 36130"
+    },
+    {
+      "id": "al-ag",
+      "name": "Steve Marshall",
+      "office": "Attorney General",
+      "state": "AL",
+      "party": "R",
+      "phone": "(334) 242-7300",
+      "website": "https://www.alabamaag.gov",
+      "address": "501 Washington Avenue, Montgomery, AL 36104"
+    },
+    {
+      "id": "al-sen-1",
+      "name": "Tommy Tuberville",
+      "office": "U.S. Senator",
+      "state": "AL",
+      "party": "R",
+      "phone": "(202) 224-4124",
+      "website": "https://www.tuberville.senate.gov",
+      "address": "455 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "al-sen-2",
+      "name": "Katie Britt",
+      "office": "U.S. Senator",
+      "state": "AL",
+      "party": "R",
+      "phone": "(202) 224-5744",
+      "website": "https://www.britt.senate.gov",
+      "address": "502 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ak-gov",
+      "name": "Mike Dunleavy",
+      "office": "Governor",
+      "state": "AK",
+      "party": "R",
+      "phone": "(907) 465-3500",
+      "website": "https://gov.alaska.gov",
+      "address": "State Capitol, P.O. Box 110001, Juneau, AK 99811"
+    },
+    {
+      "id": "ak-ag",
+      "name": "Treg Taylor",
+      "office": "Attorney General",
+      "state": "AK",
+      "party": "R",
+      "phone": "(907) 465-2133",
+      "website": "https://law.alaska.gov",
+      "address": "1031 W 4th Avenue, Suite 200, Anchorage, AK 99501"
+    },
+    {
+      "id": "ak-sen-1",
+      "name": "Lisa Murkowski",
+      "office": "U.S. Senator",
+      "state": "AK",
+      "party": "R",
+      "phone": "(202) 224-6665",
+      "website": "https://www.murkowski.senate.gov",
+      "address": "522 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ak-sen-2",
+      "name": "Dan Sullivan",
+      "office": "U.S. Senator",
+      "state": "AK",
+      "party": "R",
+      "phone": "(202) 224-3004",
+      "website": "https://www.sullivan.senate.gov",
+      "address": "302 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "az-gov",
+      "name": "Katie Hobbs",
+      "office": "Governor",
+      "state": "AZ",
+      "party": "D",
+      "phone": "(602) 542-4331",
+      "website": "https://azgovernor.gov",
+      "address": "State Capitol, 1700 W. Washington Street, Phoenix, AZ 85007"
+    },
+    {
+      "id": "az-ag",
+      "name": "Kris Mayes",
+      "office": "Attorney General",
+      "state": "AZ",
+      "party": "D",
+      "phone": "(602) 542-5025",
+      "website": "https://www.azag.gov",
+      "address": "2005 N. Central Ave., Phoenix, AZ 85004"
+    },
+    {
+      "id": "az-sen-1",
+      "name": "Kyrsten Sinema",
+      "office": "U.S. Senator",
+      "state": "AZ",
+      "party": "I",
+      "phone": "(202) 224-4521",
+      "website": "https://www.sinema.senate.gov",
+      "address": "317 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "az-sen-2",
+      "name": "Mark Kelly",
+      "office": "U.S. Senator",
+      "state": "AZ",
+      "party": "D",
+      "phone": "(202) 224-2235",
+      "website": "https://www.kelly.senate.gov",
+      "address": "516 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ar-gov",
+      "name": "Sarah Huckabee Sanders",
+      "office": "Governor",
+      "state": "AR",
+      "party": "R",
+      "phone": "(501) 682-2345",
+      "website": "https://governor.arkansas.gov",
+      "address": "State Capitol Room 250, 500 Woodlane St., Little Rock, AR 72201"
+    },
+    {
+      "id": "ar-ag",
+      "name": "Tim Griffin",
+      "office": "Attorney General",
+      "state": "AR",
+      "party": "R",
+      "phone": "(501) 682-2007",
+      "website": "https://arkansasag.gov",
+      "address": "323 Center Street, Suite 200, Little Rock, AR 72201"
+    },
+    {
+      "id": "ar-sen-1",
+      "name": "John Boozman",
+      "office": "U.S. Senator",
+      "state": "AR",
+      "party": "R",
+      "phone": "(202) 224-4843",
+      "website": "https://www.boozman.senate.gov",
+      "address": "141 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ar-sen-2",
+      "name": "Tom Cotton",
+      "office": "U.S. Senator",
+      "state": "AR",
+      "party": "R",
+      "phone": "(202) 224-2353",
+      "website": "https://www.cotton.senate.gov",
+      "address": "326 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ca-gov",
+      "name": "Gavin Newsom",
+      "office": "Governor",
+      "state": "CA",
+      "party": "D",
+      "phone": "(916) 445-2841",
+      "website": "https://www.gov.ca.gov",
+      "address": "State Capitol, Suite 1173, Sacramento, CA 95814"
+    },
+    {
+      "id": "ca-ag",
+      "name": "Rob Bonta",
+      "office": "Attorney General",
+      "state": "CA",
+      "party": "D",
+      "phone": "(916) 445-9555",
+      "website": "https://oag.ca.gov",
+      "address": "1300 I Street, Sacramento, CA 95814"
+    },
+    {
+      "id": "ca-sen-1",
+      "name": "Alex Padilla",
+      "office": "U.S. Senator",
+      "state": "CA",
+      "party": "D",
+      "phone": "(202) 224-3553",
+      "website": "https://www.padilla.senate.gov",
+      "address": "112 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ca-sen-2",
+      "name": "Laphonza Butler",
+      "office": "U.S. Senator",
+      "state": "CA",
+      "party": "D",
+      "phone": "(202) 224-3841",
+      "website": "https://www.butler.senate.gov",
+      "address": "112 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "co-gov",
+      "name": "Jared Polis",
+      "office": "Governor",
+      "state": "CO",
+      "party": "D",
+      "phone": "(303) 866-2471",
+      "website": "https://www.colorado.gov/governor",
+      "address": "200 E. Colfax Avenue, Room 136, Denver, CO 80203"
+    },
+    {
+      "id": "co-ag",
+      "name": "Phil Weiser",
+      "office": "Attorney General",
+      "state": "CO",
+      "party": "D",
+      "phone": "(720) 508-6000",
+      "website": "https://coag.gov",
+      "address": "1300 Broadway, 10th Floor, Denver, CO 80203"
+    },
+    {
+      "id": "co-sen-1",
+      "name": "Michael Bennet",
+      "office": "U.S. Senator",
+      "state": "CO",
+      "party": "D",
+      "phone": "(202) 224-5852",
+      "website": "https://www.bennet.senate.gov",
+      "address": "261 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "co-sen-2",
+      "name": "John Hickenlooper",
+      "office": "U.S. Senator",
+      "state": "CO",
+      "party": "D",
+      "phone": "(202) 224-5941",
+      "website": "https://www.hickenlooper.senate.gov",
+      "address": "374 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ct-gov",
+      "name": "Ned Lamont",
+      "office": "Governor",
+      "state": "CT",
+      "party": "D",
+      "phone": "(860) 566-4840",
+      "website": "https://portal.ct.gov/governor",
+      "address": "State Capitol, 210 Capitol Avenue, Hartford, CT 06106"
+    },
+    {
+      "id": "ct-ag",
+      "name": "William Tong",
+      "office": "Attorney General",
+      "state": "CT",
+      "party": "D",
+      "phone": "(860) 808-5318",
+      "website": "https://portal.ct.gov/AG",
+      "address": "165 Capitol Avenue, Hartford, CT 06106"
+    },
+    {
+      "id": "ct-sen-1",
+      "name": "Richard Blumenthal",
+      "office": "U.S. Senator",
+      "state": "CT",
+      "party": "D",
+      "phone": "(202) 224-2823",
+      "website": "https://www.blumenthal.senate.gov",
+      "address": "706 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ct-sen-2",
+      "name": "Chris Murphy",
+      "office": "U.S. Senator",
+      "state": "CT",
+      "party": "D",
+      "phone": "(202) 224-4041",
+      "website": "https://www.murphy.senate.gov",
+      "address": "136 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "de-gov",
+      "name": "John Carney",
+      "office": "Governor",
+      "state": "DE",
+      "party": "D",
+      "phone": "(302) 744-4101",
+      "website": "https://governor.delaware.gov",
+      "address": "Tatnall Building, William Penn Street, Dover, DE 19901"
+    },
+    {
+      "id": "de-ag",
+      "name": "Kathy Jennings",
+      "office": "Attorney General",
+      "state": "DE",
+      "party": "D",
+      "phone": "(302) 577-8338",
+      "website": "https://attorneygeneral.delaware.gov",
+      "address": "Carvel State Building, 820 N. French Street, Wilmington, DE 19801"
+    },
+    {
+      "id": "de-sen-1",
+      "name": "Tom Carper",
+      "office": "U.S. Senator",
+      "state": "DE",
+      "party": "D",
+      "phone": "(202) 224-2441",
+      "website": "https://www.carper.senate.gov",
+      "address": "513 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "de-sen-2",
+      "name": "Chris Coons",
+      "office": "U.S. Senator",
+      "state": "DE",
+      "party": "D",
+      "phone": "(202) 224-5042",
+      "website": "https://www.coons.senate.gov",
+      "address": "218 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "fl-gov",
+      "name": "Ron DeSantis",
+      "office": "Governor",
+      "state": "FL",
+      "party": "R",
+      "phone": "(850) 717-9337",
+      "website": "https://www.flgov.com",
+      "address": "State Capitol, 400 S. Monroe Street, Tallahassee, FL 32399"
+    },
+    {
+      "id": "fl-ag",
+      "name": "Ashley Moody",
+      "office": "Attorney General",
+      "state": "FL",
+      "party": "R",
+      "phone": "(850) 414-3300",
+      "website": "https://www.myfloridalegal.com",
+      "address": "The Capitol PL-01, Tallahassee, FL 32399"
+    },
+    {
+      "id": "fl-sen-1",
+      "name": "Marco Rubio",
+      "office": "U.S. Senator",
+      "state": "FL",
+      "party": "R",
+      "phone": "(202) 224-3041",
+      "website": "https://www.rubio.senate.gov",
+      "address": "284 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "fl-sen-2",
+      "name": "Rick Scott",
+      "office": "U.S. Senator",
+      "state": "FL",
+      "party": "R",
+      "phone": "(202) 224-5274",
+      "website": "https://www.rickscott.senate.gov",
+      "address": "110 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ga-gov",
+      "name": "Brian Kemp",
+      "office": "Governor",
+      "state": "GA",
+      "party": "R",
+      "phone": "(404) 656-1776",
+      "website": "https://gov.georgia.gov",
+      "address": "206 Washington Street, Suite 203, Atlanta, GA 30334"
+    },
+    {
+      "id": "ga-ag",
+      "name": "Chris Carr",
+      "office": "Attorney General",
+      "state": "GA",
+      "party": "R",
+      "phone": "(404) 656-3300",
+      "website": "https://law.georgia.gov",
+      "address": "40 Capitol Square SW, Atlanta, GA 30334"
+    },
+    {
+      "id": "ga-sen-1",
+      "name": "Jon Ossoff",
+      "office": "U.S. Senator",
+      "state": "GA",
+      "party": "D",
+      "phone": "(202) 224-3521",
+      "website": "https://www.ossoff.senate.gov",
+      "address": "455 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ga-sen-2",
+      "name": "Raphael Warnock",
+      "office": "U.S. Senator",
+      "state": "GA",
+      "party": "D",
+      "phone": "(202) 224-3643",
+      "website": "https://www.warnock.senate.gov",
+      "address": "388 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "hi-gov",
+      "name": "Josh Green",
+      "office": "Governor",
+      "state": "HI",
+      "party": "D",
+      "phone": "(808) 586-0034",
+      "website": "https://governor.hawaii.gov",
+      "address": "State Capitol, 415 S. Beretania Street, Honolulu, HI 96813"
+    },
+    {
+      "id": "hi-ag",
+      "name": "Anne Lopez",
+      "office": "Attorney General",
+      "state": "HI",
+      "party": "D",
+      "phone": "(808) 586-1500",
+      "website": "https://ag.hawaii.gov",
+      "address": "425 Queen Street, Honolulu, HI 96813"
+    },
+    {
+      "id": "hi-sen-1",
+      "name": "Brian Schatz",
+      "office": "U.S. Senator",
+      "state": "HI",
+      "party": "D",
+      "phone": "(202) 224-3934",
+      "website": "https://www.schatz.senate.gov",
+      "address": "722 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "hi-sen-2",
+      "name": "Mazie Hirono",
+      "office": "U.S. Senator",
+      "state": "HI",
+      "party": "D",
+      "phone": "(202) 224-6361",
+      "website": "https://www.hirono.senate.gov",
+      "address": "730 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "id-gov",
+      "name": "Brad Little",
+      "office": "Governor",
+      "state": "ID",
+      "party": "R",
+      "phone": "(208) 334-2100",
+      "website": "https://gov.idaho.gov",
+      "address": "State Capitol, 700 W. Jefferson Street, Boise, ID 83702"
+    },
+    {
+      "id": "id-ag",
+      "name": "Raúl Labrador",
+      "office": "Attorney General",
+      "state": "ID",
+      "party": "R",
+      "phone": "(208) 334-2400",
+      "website": "https://www.ag.idaho.gov",
+      "address": "700 W. Jefferson Street, Suite 210, Boise, ID 83720"
+    },
+    {
+      "id": "id-sen-1",
+      "name": "Mike Crapo",
+      "office": "U.S. Senator",
+      "state": "ID",
+      "party": "R",
+      "phone": "(202) 224-6142",
+      "website": "https://www.crapo.senate.gov",
+      "address": "239 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "id-sen-2",
+      "name": "Jim Risch",
+      "office": "U.S. Senator",
+      "state": "ID",
+      "party": "R",
+      "phone": "(202) 224-2752",
+      "website": "https://www.risch.senate.gov",
+      "address": "483 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "il-gov",
+      "name": "JB Pritzker",
+      "office": "Governor",
+      "state": "IL",
+      "party": "D",
+      "phone": "(217) 782-0244",
+      "website": "https://www.illinois.gov/government/governor",
+      "address": "State Capitol, 207 State House, Springfield, IL 62706"
+    },
+    {
+      "id": "il-ag",
+      "name": "Kwame Raoul",
+      "office": "Attorney General",
+      "state": "IL",
+      "party": "D",
+      "phone": "(312) 814-3000",
+      "website": "https://www.illinoisattorneygeneral.gov",
+      "address": "100 W. Randolph Street, Chicago, IL 60601"
+    },
+    {
+      "id": "il-sen-1",
+      "name": "Dick Durbin",
+      "office": "U.S. Senator",
+      "state": "IL",
+      "party": "D",
+      "phone": "(202) 224-2152",
+      "website": "https://www.durbin.senate.gov",
+      "address": "711 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "il-sen-2",
+      "name": "Tammy Duckworth",
+      "office": "U.S. Senator",
+      "state": "IL",
+      "party": "D",
+      "phone": "(202) 224-2854",
+      "website": "https://www.duckworth.senate.gov",
+      "address": "524 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "in-gov",
+      "name": "Eric Holcomb",
+      "office": "Governor",
+      "state": "IN",
+      "party": "R",
+      "phone": "(317) 232-4567",
+      "website": "https://www.in.gov/gov",
+      "address": "State House, 200 W. Washington Street, Indianapolis, IN 46204"
+    },
+    {
+      "id": "in-ag",
+      "name": "Todd Rokita",
+      "office": "Attorney General",
+      "state": "IN",
+      "party": "R",
+      "phone": "(317) 232-6201",
+      "website": "https://www.in.gov/attorneygeneral",
+      "address": "302 W. Washington Street, IGCS 5th Floor, Indianapolis, IN 46204"
+    },
+    {
+      "id": "in-sen-1",
+      "name": "Todd Young",
+      "office": "U.S. Senator",
+      "state": "IN",
+      "party": "R",
+      "phone": "(202) 224-5623",
+      "website": "https://www.young.senate.gov",
+      "address": "185 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "in-sen-2",
+      "name": "Mike Braun",
+      "office": "U.S. Senator",
+      "state": "IN",
+      "party": "R",
+      "phone": "(202) 224-4814",
+      "website": "https://www.braun.senate.gov",
+      "address": "374 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ia-gov",
+      "name": "Kim Reynolds",
+      "office": "Governor",
+      "state": "IA",
+      "party": "R",
+      "phone": "(515) 281-5211",
+      "website": "https://governor.iowa.gov",
+      "address": "State Capitol, 1007 E. Grand Avenue, Des Moines, IA 50319"
+    },
+    {
+      "id": "ia-ag",
+      "name": "Brenna Bird",
+      "office": "Attorney General",
+      "state": "IA",
+      "party": "R",
+      "phone": "(515) 281-5164",
+      "website": "https://www.iowaattorneygeneral.gov",
+      "address": "Hoover State Office Building, 1305 E. Walnut Street, Des Moines, IA 50319"
+    },
+    {
+      "id": "ia-sen-1",
+      "name": "Chuck Grassley",
+      "office": "U.S. Senator",
+      "state": "IA",
+      "party": "R",
+      "phone": "(202) 224-3744",
+      "website": "https://www.grassley.senate.gov",
+      "address": "135 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ia-sen-2",
+      "name": "Joni Ernst",
+      "office": "U.S. Senator",
+      "state": "IA",
+      "party": "R",
+      "phone": "(202) 224-3254",
+      "website": "https://www.ernst.senate.gov",
+      "address": "730 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ks-gov",
+      "name": "Laura Kelly",
+      "office": "Governor",
+      "state": "KS",
+      "party": "D",
+      "phone": "(785) 296-3232",
+      "website": "https://governor.kansas.gov",
+      "address": "State Capitol, 300 SW 10th Avenue, Topeka, KS 66612"
+    },
+    {
+      "id": "ks-ag",
+      "name": "Kris Kobach",
+      "office": "Attorney General",
+      "state": "KS",
+      "party": "R",
+      "phone": "(785) 296-2215",
+      "website": "https://www.ag.ks.gov",
+      "address": "120 SW 10th Avenue, 2nd Floor, Topeka, KS 66612"
+    },
+    {
+      "id": "ks-sen-1",
+      "name": "Jerry Moran",
+      "office": "U.S. Senator",
+      "state": "KS",
+      "party": "R",
+      "phone": "(202) 224-6521",
+      "website": "https://www.moran.senate.gov",
+      "address": "521 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ks-sen-2",
+      "name": "Roger Marshall",
+      "office": "U.S. Senator",
+      "state": "KS",
+      "party": "R",
+      "phone": "(202) 224-4774",
+      "website": "https://www.marshall.senate.gov",
+      "address": "479A Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ky-gov",
+      "name": "Andy Beshear",
+      "office": "Governor",
+      "state": "KY",
+      "party": "D",
+      "phone": "(502) 564-2611",
+      "website": "https://governor.ky.gov",
+      "address": "State Capitol, 700 Capitol Avenue, Frankfort, KY 40601"
+    },
+    {
+      "id": "ky-ag",
+      "name": "Russell Coleman",
+      "office": "Attorney General",
+      "state": "KY",
+      "party": "R",
+      "phone": "(502) 696-5300",
+      "website": "https://www.ag.ky.gov",
+      "address": "700 Capitol Avenue, Suite 118, Frankfort, KY 40601"
+    },
+    {
+      "id": "ky-sen-1",
+      "name": "Mitch McConnell",
+      "office": "U.S. Senator",
+      "state": "KY",
+      "party": "R",
+      "phone": "(202) 224-2541",
+      "website": "https://www.mcconnell.senate.gov",
+      "address": "317 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ky-sen-2",
+      "name": "Rand Paul",
+      "office": "U.S. Senator",
+      "state": "KY",
+      "party": "R",
+      "phone": "(202) 224-4343",
+      "website": "https://www.paul.senate.gov",
+      "address": "167 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "la-gov",
+      "name": "Jeff Landry",
+      "office": "Governor",
+      "state": "LA",
+      "party": "R",
+      "phone": "(225) 342-7015",
+      "website": "https://gov.louisiana.gov",
+      "address": "State Capitol, P.O. Box 94004, Baton Rouge, LA 70804"
+    },
+    {
+      "id": "la-ag",
+      "name": "Liz Murrill",
+      "office": "Attorney General",
+      "state": "LA",
+      "party": "R",
+      "phone": "(225) 326-6000",
+      "website": "https://www.ag.state.la.us",
+      "address": "1885 N. Third Street, Baton Rouge, LA 70802"
+    },
+    {
+      "id": "la-sen-1",
+      "name": "Bill Cassidy",
+      "office": "U.S. Senator",
+      "state": "LA",
+      "party": "R",
+      "phone": "(202) 224-5824",
+      "website": "https://www.cassidy.senate.gov",
+      "address": "520 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "la-sen-2",
+      "name": "John Kennedy",
+      "office": "U.S. Senator",
+      "state": "LA",
+      "party": "R",
+      "phone": "(202) 224-4623",
+      "website": "https://www.kennedy.senate.gov",
+      "address": "416 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "me-gov",
+      "name": "Janet Mills",
+      "office": "Governor",
+      "state": "ME",
+      "party": "D",
+      "phone": "(207) 287-3531",
+      "website": "https://www.maine.gov/governor",
+      "address": "1 State House Station, Augusta, ME 04333"
+    },
+    {
+      "id": "me-ag",
+      "name": "Aaron Frey",
+      "office": "Attorney General",
+      "state": "ME",
+      "party": "D",
+      "phone": "(207) 626-8800",
+      "website": "https://www.maine.gov/ag",
+      "address": "6 State House Station, Augusta, ME 04333"
+    },
+    {
+      "id": "me-sen-1",
+      "name": "Susan Collins",
+      "office": "U.S. Senator",
+      "state": "ME",
+      "party": "R",
+      "phone": "(202) 224-2523",
+      "website": "https://www.collins.senate.gov",
+      "address": "413 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "me-sen-2",
+      "name": "Angus King",
+      "office": "U.S. Senator",
+      "state": "ME",
+      "party": "I",
+      "phone": "(202) 224-5344",
+      "website": "https://www.king.senate.gov",
+      "address": "133 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "md-gov",
+      "name": "Wes Moore",
+      "office": "Governor",
+      "state": "MD",
+      "party": "D",
+      "phone": "(410) 974-3901",
+      "website": "https://governor.maryland.gov",
+      "address": "State House, 100 State Circle, Annapolis, MD 21401"
+    },
+    {
+      "id": "md-ag",
+      "name": "Anthony Brown",
+      "office": "Attorney General",
+      "state": "MD",
+      "party": "D",
+      "phone": "(410) 576-6300",
+      "website": "https://www.marylandattorneygeneral.gov",
+      "address": "200 Saint Paul Place, Baltimore, MD 21202"
+    },
+    {
+      "id": "md-sen-1",
+      "name": "Ben Cardin",
+      "office": "U.S. Senator",
+      "state": "MD",
+      "party": "D",
+      "phone": "(202) 224-4524",
+      "website": "https://www.cardin.senate.gov",
+      "address": "509 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "md-sen-2",
+      "name": "Chris Van Hollen",
+      "office": "U.S. Senator",
+      "state": "MD",
+      "party": "D",
+      "phone": "(202) 224-4654",
+      "website": "https://www.vanhollen.senate.gov",
+      "address": "110 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ma-gov",
+      "name": "Maura Healey",
+      "office": "Governor",
+      "state": "MA",
+      "party": "D",
+      "phone": "(617) 725-4005",
+      "website": "https://www.mass.gov/governor",
+      "address": "State House, Room 280, Boston, MA 02133"
+    },
+    {
+      "id": "ma-ag",
+      "name": "Andrea Joy Campbell",
+      "office": "Attorney General",
+      "state": "MA",
+      "party": "D",
+      "phone": "(617) 727-2200",
+      "website": "https://www.mass.gov/orgs/office-of-the-attorney-general",
+      "address": "One Ashburton Place, Boston, MA 02108"
+    },
+    {
+      "id": "ma-sen-1",
+      "name": "Elizabeth Warren",
+      "office": "U.S. Senator",
+      "state": "MA",
+      "party": "D",
+      "phone": "(202) 224-4543",
+      "website": "https://www.warren.senate.gov",
+      "address": "309 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ma-sen-2",
+      "name": "Ed Markey",
+      "office": "U.S. Senator",
+      "state": "MA",
+      "party": "D",
+      "phone": "(202) 224-2742",
+      "website": "https://www.markey.senate.gov",
+      "address": "255 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mi-gov",
+      "name": "Gretchen Whitmer",
+      "office": "Governor",
+      "state": "MI",
+      "party": "D",
+      "phone": "(517) 373-3400",
+      "website": "https://www.michigan.gov/whitmer",
+      "address": "P.O. Box 30013, Lansing, MI 48909"
+    },
+    {
+      "id": "mi-ag",
+      "name": "Dana Nessel",
+      "office": "Attorney General",
+      "state": "MI",
+      "party": "D",
+      "phone": "(517) 335-7622",
+      "website": "https://www.michigan.gov/ag",
+      "address": "P.O. Box 30212, Lansing, MI 48909"
+    },
+    {
+      "id": "mi-sen-1",
+      "name": "Debbie Stabenow",
+      "office": "U.S. Senator",
+      "state": "MI",
+      "party": "D",
+      "phone": "(202) 224-4822",
+      "website": "https://www.stabenow.senate.gov",
+      "address": "731 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mi-sen-2",
+      "name": "Gary Peters",
+      "office": "U.S. Senator",
+      "state": "MI",
+      "party": "D",
+      "phone": "(202) 224-6221",
+      "website": "https://www.peters.senate.gov",
+      "address": "724 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mn-gov",
+      "name": "Tim Walz",
+      "office": "Governor",
+      "state": "MN",
+      "party": "D",
+      "phone": "(651) 201-3400",
+      "website": "https://mn.gov/governor",
+      "address": "130 State Capitol, 75 Rev. Dr. Martin Luther King Jr. Blvd., St. Paul, MN 55155"
+    },
+    {
+      "id": "mn-ag",
+      "name": "Keith Ellison",
+      "office": "Attorney General",
+      "state": "MN",
+      "party": "D",
+      "phone": "(651) 296-3353",
+      "website": "https://www.ag.state.mn.us",
+      "address": "445 Minnesota Street, Suite 1400, St. Paul, MN 55101"
+    },
+    {
+      "id": "mn-sen-1",
+      "name": "Amy Klobuchar",
+      "office": "U.S. Senator",
+      "state": "MN",
+      "party": "D",
+      "phone": "(202) 224-3244",
+      "website": "https://www.klobuchar.senate.gov",
+      "address": "425 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mn-sen-2",
+      "name": "Tina Smith",
+      "office": "U.S. Senator",
+      "state": "MN",
+      "party": "D",
+      "phone": "(202) 224-5641",
+      "website": "https://www.smith.senate.gov",
+      "address": "720 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ms-gov",
+      "name": "Tate Reeves",
+      "office": "Governor",
+      "state": "MS",
+      "party": "R",
+      "phone": "(601) 359-3150",
+      "website": "https://governorreeves.ms.gov",
+      "address": "P.O. Box 139, Jackson, MS 39205"
+    },
+    {
+      "id": "ms-ag",
+      "name": "Lynn Fitch",
+      "office": "Attorney General",
+      "state": "MS",
+      "party": "R",
+      "phone": "(601) 359-3680",
+      "website": "https://www.ago.state.ms.us",
+      "address": "P.O. Box 220, Jackson, MS 39205"
+    },
+    {
+      "id": "ms-sen-1",
+      "name": "Roger Wicker",
+      "office": "U.S. Senator",
+      "state": "MS",
+      "party": "R",
+      "phone": "(202) 224-6253",
+      "website": "https://www.wicker.senate.gov",
+      "address": "555 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ms-sen-2",
+      "name": "Cindy Hyde-Smith",
+      "office": "U.S. Senator",
+      "state": "MS",
+      "party": "R",
+      "phone": "(202) 224-5054",
+      "website": "https://www.hydesmith.senate.gov",
+      "address": "702 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mo-gov",
+      "name": "Mike Parson",
+      "office": "Governor",
+      "state": "MO",
+      "party": "R",
+      "phone": "(573) 751-3222",
+      "website": "https://governor.mo.gov",
+      "address": "State Capitol, Room 216, Jefferson City, MO 65101"
+    },
+    {
+      "id": "mo-ag",
+      "name": "Andrew Bailey",
+      "office": "Attorney General",
+      "state": "MO",
+      "party": "R",
+      "phone": "(573) 751-3321",
+      "website": "https://ago.mo.gov",
+      "address": "Supreme Court Building, 207 W. High Street, Jefferson City, MO 65101"
+    },
+    {
+      "id": "mo-sen-1",
+      "name": "Josh Hawley",
+      "office": "U.S. Senator",
+      "state": "MO",
+      "party": "R",
+      "phone": "(202) 224-6154",
+      "website": "https://www.hawley.senate.gov",
+      "address": "115 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mo-sen-2",
+      "name": "Eric Schmitt",
+      "office": "U.S. Senator",
+      "state": "MO",
+      "party": "R",
+      "phone": "(202) 224-5721",
+      "website": "https://www.schmitt.senate.gov",
+      "address": "387 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mt-gov",
+      "name": "Greg Gianforte",
+      "office": "Governor",
+      "state": "MT",
+      "party": "R",
+      "phone": "(406) 444-3111",
+      "website": "https://governor.mt.gov",
+      "address": "State Capitol, P.O. Box 200801, Helena, MT 59620"
+    },
+    {
+      "id": "mt-ag",
+      "name": "Austin Knudsen",
+      "office": "Attorney General",
+      "state": "MT",
+      "party": "R",
+      "phone": "(406) 444-2026",
+      "website": "https://dojmt.gov",
+      "address": "215 N. Sanders, Helena, MT 59601"
+    },
+    {
+      "id": "mt-sen-1",
+      "name": "Jon Tester",
+      "office": "U.S. Senator",
+      "state": "MT",
+      "party": "D",
+      "phone": "(202) 224-2644",
+      "website": "https://www.tester.senate.gov",
+      "address": "311 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "mt-sen-2",
+      "name": "Steve Daines",
+      "office": "U.S. Senator",
+      "state": "MT",
+      "party": "R",
+      "phone": "(202) 224-2651",
+      "website": "https://www.daines.senate.gov",
+      "address": "320 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ne-gov",
+      "name": "Jim Pillen",
+      "office": "Governor",
+      "state": "NE",
+      "party": "R",
+      "phone": "(402) 471-2244",
+      "website": "https://governor.nebraska.gov",
+      "address": "State Capitol, P.O. Box 94848, Lincoln, NE 68509"
+    },
+    {
+      "id": "ne-ag",
+      "name": "Mike Hilgers",
+      "office": "Attorney General",
+      "state": "NE",
+      "party": "R",
+      "phone": "(402) 471-2682",
+      "website": "https://ago.nebraska.gov",
+      "address": "2115 State Capitol, Lincoln, NE 68509"
+    },
+    {
+      "id": "ne-sen-1",
+      "name": "Deb Fischer",
+      "office": "U.S. Senator",
+      "state": "NE",
+      "party": "R",
+      "phone": "(202) 224-6551",
+      "website": "https://www.fischer.senate.gov",
+      "address": "454 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ne-sen-2",
+      "name": "Pete Ricketts",
+      "office": "U.S. Senator",
+      "state": "NE",
+      "party": "R",
+      "phone": "(202) 224-4224",
+      "website": "https://www.ricketts.senate.gov",
+      "address": "139 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nv-gov",
+      "name": "Joe Lombardo",
+      "office": "Governor",
+      "state": "NV",
+      "party": "R",
+      "phone": "(775) 684-5670",
+      "website": "https://gov.nv.gov",
+      "address": "State Capitol Building, 101 N. Carson Street, Carson City, NV 89701"
+    },
+    {
+      "id": "nv-ag",
+      "name": "Aaron Ford",
+      "office": "Attorney General",
+      "state": "NV",
+      "party": "D",
+      "phone": "(775) 684-1100",
+      "website": "https://ag.nv.gov",
+      "address": "100 North Carson Street, Carson City, NV 89701"
+    },
+    {
+      "id": "nv-sen-1",
+      "name": "Catherine Cortez Masto",
+      "office": "U.S. Senator",
+      "state": "NV",
+      "party": "D",
+      "phone": "(202) 224-3542",
+      "website": "https://www.cortezmasto.senate.gov",
+      "address": "516 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nv-sen-2",
+      "name": "Jacky Rosen",
+      "office": "U.S. Senator",
+      "state": "NV",
+      "party": "D",
+      "phone": "(202) 224-6244",
+      "website": "https://www.rosen.senate.gov",
+      "address": "713 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nh-gov",
+      "name": "Chris Sununu",
+      "office": "Governor",
+      "state": "NH",
+      "party": "R",
+      "phone": "(603) 271-2121",
+      "website": "https://www.governor.nh.gov",
+      "address": "State House, 107 N. Main Street, Concord, NH 03301"
+    },
+    {
+      "id": "nh-ag",
+      "name": "John Formella",
+      "office": "Attorney General",
+      "state": "NH",
+      "party": "R",
+      "phone": "(603) 271-3658",
+      "website": "https://www.doj.nh.gov",
+      "address": "33 Capitol Street, Concord, NH 03301"
+    },
+    {
+      "id": "nh-sen-1",
+      "name": "Jeanne Shaheen",
+      "office": "U.S. Senator",
+      "state": "NH",
+      "party": "D",
+      "phone": "(202) 224-2841",
+      "website": "https://www.shaheen.senate.gov",
+      "address": "506 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nh-sen-2",
+      "name": "Maggie Hassan",
+      "office": "U.S. Senator",
+      "state": "NH",
+      "party": "D",
+      "phone": "(202) 224-3324",
+      "website": "https://www.hassan.senate.gov",
+      "address": "324 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nj-gov",
+      "name": "Phil Murphy",
+      "office": "Governor",
+      "state": "NJ",
+      "party": "D",
+      "phone": "(609) 292-6000",
+      "website": "https://www.nj.gov/governor",
+      "address": "State House, P.O. Box 001, Trenton, NJ 08625"
+    },
+    {
+      "id": "nj-ag",
+      "name": "Matthew Platkin",
+      "office": "Attorney General",
+      "state": "NJ",
+      "party": "D",
+      "phone": "(609) 292-8740",
+      "website": "https://www.nj.gov/oag",
+      "address": "25 Market Street, Trenton, NJ 08625"
+    },
+    {
+      "id": "nj-sen-1",
+      "name": "Bob Menendez",
+      "office": "U.S. Senator",
+      "state": "NJ",
+      "party": "D",
+      "phone": "(202) 224-4744",
+      "website": "https://www.menendez.senate.gov",
+      "address": "528 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nj-sen-2",
+      "name": "Cory Booker",
+      "office": "U.S. Senator",
+      "state": "NJ",
+      "party": "D",
+      "phone": "(202) 224-3224",
+      "website": "https://www.booker.senate.gov",
+      "address": "717 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nm-gov",
+      "name": "Michelle Lujan Grisham",
+      "office": "Governor",
+      "state": "NM",
+      "party": "D",
+      "phone": "(505) 476-2200",
+      "website": "https://www.governor.state.nm.us",
+      "address": "State Capitol, 490 Old Santa Fe Trail, Santa Fe, NM 87501"
+    },
+    {
+      "id": "nm-ag",
+      "name": "Raúl Torrez",
+      "office": "Attorney General",
+      "state": "NM",
+      "party": "D",
+      "phone": "(505) 490-4060",
+      "website": "https://www.nmag.gov",
+      "address": "408 Galisteo Street, Santa Fe, NM 87501"
+    },
+    {
+      "id": "nm-sen-1",
+      "name": "Martin Heinrich",
+      "office": "U.S. Senator",
+      "state": "NM",
+      "party": "D",
+      "phone": "(202) 224-5521",
+      "website": "https://www.heinrich.senate.gov",
+      "address": "303 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nm-sen-2",
+      "name": "Ben Ray Luján",
+      "office": "U.S. Senator",
+      "state": "NM",
+      "party": "D",
+      "phone": "(202) 224-6621",
+      "website": "https://www.lujan.senate.gov",
+      "address": "498 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ny-gov",
+      "name": "Kathy Hochul",
+      "office": "Governor",
+      "state": "NY",
+      "party": "D",
+      "phone": "(518) 474-8390",
+      "website": "https://www.governor.ny.gov",
+      "address": "State Capitol, Albany, NY 12224"
+    },
+    {
+      "id": "ny-ag",
+      "name": "Letitia James",
+      "office": "Attorney General",
+      "state": "NY",
+      "party": "D",
+      "phone": "(212) 416-8000",
+      "website": "https://ag.ny.gov",
+      "address": "28 Liberty Street, New York, NY 10005"
+    },
+    {
+      "id": "ny-sen-1",
+      "name": "Chuck Schumer",
+      "office": "U.S. Senator",
+      "state": "NY",
+      "party": "D",
+      "phone": "(202) 224-6542",
+      "website": "https://www.schumer.senate.gov",
+      "address": "322 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ny-sen-2",
+      "name": "Kirsten Gillibrand",
+      "office": "U.S. Senator",
+      "state": "NY",
+      "party": "D",
+      "phone": "(202) 224-4451",
+      "website": "https://www.gillibrand.senate.gov",
+      "address": "478 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nc-gov",
+      "name": "Roy Cooper",
+      "office": "Governor",
+      "state": "NC",
+      "party": "D",
+      "phone": "(919) 814-2000",
+      "website": "https://governor.nc.gov",
+      "address": "20301 Mail Service Center, Raleigh, NC 27699"
+    },
+    {
+      "id": "nc-ag",
+      "name": "Josh Stein",
+      "office": "Attorney General",
+      "state": "NC",
+      "party": "D",
+      "phone": "(919) 716-6400",
+      "website": "https://ncdoj.gov",
+      "address": "9001 Mail Service Center, Raleigh, NC 27699"
+    },
+    {
+      "id": "nc-sen-1",
+      "name": "Thom Tillis",
+      "office": "U.S. Senator",
+      "state": "NC",
+      "party": "R",
+      "phone": "(202) 224-6342",
+      "website": "https://www.tillis.senate.gov",
+      "address": "113 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nc-sen-2",
+      "name": "Ted Budd",
+      "office": "U.S. Senator",
+      "state": "NC",
+      "party": "R",
+      "phone": "(202) 224-3154",
+      "website": "https://www.budd.senate.gov",
+      "address": "B85 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nd-gov",
+      "name": "Doug Burgum",
+      "office": "Governor",
+      "state": "ND",
+      "party": "R",
+      "phone": "(701) 328-2200",
+      "website": "https://www.governor.nd.gov",
+      "address": "State Capitol, 600 E. Boulevard Avenue, Bismarck, ND 58505"
+    },
+    {
+      "id": "nd-ag",
+      "name": "Drew Wrigley",
+      "office": "Attorney General",
+      "state": "ND",
+      "party": "R",
+      "phone": "(701) 328-2210",
+      "website": "https://attorneygeneral.nd.gov",
+      "address": "State Capitol, 600 E. Boulevard Avenue, Bismarck, ND 58505"
+    },
+    {
+      "id": "nd-sen-1",
+      "name": "John Hoeven",
+      "office": "U.S. Senator",
+      "state": "ND",
+      "party": "R",
+      "phone": "(202) 224-2551",
+      "website": "https://www.hoeven.senate.gov",
+      "address": "338 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "nd-sen-2",
+      "name": "Kevin Cramer",
+      "office": "U.S. Senator",
+      "state": "ND",
+      "party": "R",
+      "phone": "(202) 224-2043",
+      "website": "https://www.cramer.senate.gov",
+      "address": "330 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "oh-gov",
+      "name": "Mike DeWine",
+      "office": "Governor",
+      "state": "OH",
+      "party": "R",
+      "phone": "(614) 466-3555",
+      "website": "https://governor.ohio.gov",
+      "address": "Riffe Center, 77 S. High Street, Columbus, OH 43215"
+    },
+    {
+      "id": "oh-ag",
+      "name": "Dave Yost",
+      "office": "Attorney General",
+      "state": "OH",
+      "party": "R",
+      "phone": "(614) 466-4320",
+      "website": "https://www.ohioattorneygeneral.gov",
+      "address": "30 E. Broad Street, Columbus, OH 43215"
+    },
+    {
+      "id": "oh-sen-1",
+      "name": "Sherrod Brown",
+      "office": "U.S. Senator",
+      "state": "OH",
+      "party": "D",
+      "phone": "(202) 224-2315",
+      "website": "https://www.brown.senate.gov",
+      "address": "503 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "oh-sen-2",
+      "name": "J.D. Vance",
+      "office": "U.S. Senator",
+      "state": "OH",
+      "party": "R",
+      "phone": "(202) 224-3353",
+      "website": "https://www.vance.senate.gov",
+      "address": "B40C Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ok-gov",
+      "name": "Kevin Stitt",
+      "office": "Governor",
+      "state": "OK",
+      "party": "R",
+      "phone": "(405) 521-2342",
+      "website": "https://oklahoma.gov/governor.html",
+      "address": "State Capitol, 2300 N. Lincoln Blvd., Oklahoma City, OK 73105"
+    },
+    {
+      "id": "ok-ag",
+      "name": "Gentner Drummond",
+      "office": "Attorney General",
+      "state": "OK",
+      "party": "R",
+      "phone": "(405) 521-3921",
+      "website": "https://www.oag.ok.gov",
+      "address": "313 NE 21st Street, Oklahoma City, OK 73105"
+    },
+    {
+      "id": "ok-sen-1",
+      "name": "James Lankford",
+      "office": "U.S. Senator",
+      "state": "OK",
+      "party": "R",
+      "phone": "(202) 224-5754",
+      "website": "https://www.lankford.senate.gov",
+      "address": "316 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ok-sen-2",
+      "name": "Markwayne Mullin",
+      "office": "U.S. Senator",
+      "state": "OK",
+      "party": "R",
+      "phone": "(202) 224-4721",
+      "website": "https://www.mullin.senate.gov",
+      "address": "B33 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "or-gov",
+      "name": "Tina Kotek",
+      "office": "Governor",
+      "state": "OR",
+      "party": "D",
+      "phone": "(503) 378-4582",
+      "website": "https://www.oregon.gov/gov",
+      "address": "State Capitol, 900 Court Street NE, Salem, OR 97301"
+    },
+    {
+      "id": "or-ag",
+      "name": "Ellen Rosenblum",
+      "office": "Attorney General",
+      "state": "OR",
+      "party": "D",
+      "phone": "(503) 378-4400",
+      "website": "https://www.doj.state.or.us",
+      "address": "1162 Court Street NE, Salem, OR 97301"
+    },
+    {
+      "id": "or-sen-1",
+      "name": "Ron Wyden",
+      "office": "U.S. Senator",
+      "state": "OR",
+      "party": "D",
+      "phone": "(202) 224-5244",
+      "website": "https://www.wyden.senate.gov",
+      "address": "221 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "or-sen-2",
+      "name": "Jeff Merkley",
+      "office": "U.S. Senator",
+      "state": "OR",
+      "party": "D",
+      "phone": "(202) 224-3753",
+      "website": "https://www.merkley.senate.gov",
+      "address": "531 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "pa-gov",
+      "name": "Josh Shapiro",
+      "office": "Governor",
+      "state": "PA",
+      "party": "D",
+      "phone": "(717) 787-2500",
+      "website": "https://www.governor.pa.gov",
+      "address": "508 Main Capitol Building, Harrisburg, PA 17120"
+    },
+    {
+      "id": "pa-ag",
+      "name": "Michelle Henry",
+      "office": "Attorney General",
+      "state": "PA",
+      "party": "D",
+      "phone": "(717) 787-3391",
+      "website": "https://www.attorneygeneral.gov",
+      "address": "Strawberry Square, 16th Floor, Harrisburg, PA 17120"
+    },
+    {
+      "id": "pa-sen-1",
+      "name": "Bob Casey",
+      "office": "U.S. Senator",
+      "state": "PA",
+      "party": "D",
+      "phone": "(202) 224-6324",
+      "website": "https://www.casey.senate.gov",
+      "address": "393 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "pa-sen-2",
+      "name": "John Fetterman",
+      "office": "U.S. Senator",
+      "state": "PA",
+      "party": "D",
+      "phone": "(202) 224-4254",
+      "website": "https://www.fetterman.senate.gov",
+      "address": "142 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ri-gov",
+      "name": "Dan McKee",
+      "office": "Governor",
+      "state": "RI",
+      "party": "D",
+      "phone": "(401) 222-2080",
+      "website": "https://governor.ri.gov",
+      "address": "State House, 82 Smith Street, Providence, RI 02903"
+    },
+    {
+      "id": "ri-ag",
+      "name": "Peter Neronha",
+      "office": "Attorney General",
+      "state": "RI",
+      "party": "D",
+      "phone": "(401) 274-4400",
+      "website": "https://riag.ri.gov",
+      "address": "150 South Main Street, Providence, RI 02903"
+    },
+    {
+      "id": "ri-sen-1",
+      "name": "Jack Reed",
+      "office": "U.S. Senator",
+      "state": "RI",
+      "party": "D",
+      "phone": "(202) 224-4642",
+      "website": "https://www.reed.senate.gov",
+      "address": "728 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ri-sen-2",
+      "name": "Sheldon Whitehouse",
+      "office": "U.S. Senator",
+      "state": "RI",
+      "party": "D",
+      "phone": "(202) 224-2921",
+      "website": "https://www.whitehouse.senate.gov",
+      "address": "530 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "sc-gov",
+      "name": "Henry McMaster",
+      "office": "Governor",
+      "state": "SC",
+      "party": "R",
+      "phone": "(803) 734-2100",
+      "website": "https://governor.sc.gov",
+      "address": "State House, 1100 Gervais Street, Columbia, SC 29201"
+    },
+    {
+      "id": "sc-ag",
+      "name": "Alan Wilson",
+      "office": "Attorney General",
+      "state": "SC",
+      "party": "R",
+      "phone": "(803) 734-3970",
+      "website": "https://www.scag.gov",
+      "address": "P.O. Box 11549, Columbia, SC 29211"
+    },
+    {
+      "id": "sc-sen-1",
+      "name": "Lindsey Graham",
+      "office": "U.S. Senator",
+      "state": "SC",
+      "party": "R",
+      "phone": "(202) 224-5972",
+      "website": "https://www.lgraham.senate.gov",
+      "address": "290 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "sc-sen-2",
+      "name": "Tim Scott",
+      "office": "U.S. Senator",
+      "state": "SC",
+      "party": "R",
+      "phone": "(202) 224-6121",
+      "website": "https://www.scott.senate.gov",
+      "address": "104 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "sd-gov",
+      "name": "Kristi Noem",
+      "office": "Governor",
+      "state": "SD",
+      "party": "R",
+      "phone": "(605) 773-3212",
+      "website": "https://governor.sd.gov",
+      "address": "State Capitol, 500 E. Capitol Avenue, Pierre, SD 57501"
+    },
+    {
+      "id": "sd-ag",
+      "name": "Marty Jackley",
+      "office": "Attorney General",
+      "state": "SD",
+      "party": "R",
+      "phone": "(605) 773-3215",
+      "website": "https://atg.sd.gov",
+      "address": "1302 E. Highway 14, Suite 1, Pierre, SD 57501"
+    },
+    {
+      "id": "sd-sen-1",
+      "name": "John Thune",
+      "office": "U.S. Senator",
+      "state": "SD",
+      "party": "R",
+      "phone": "(202) 224-2321",
+      "website": "https://www.thune.senate.gov",
+      "address": "511 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "sd-sen-2",
+      "name": "Mike Rounds",
+      "office": "U.S. Senator",
+      "state": "SD",
+      "party": "R",
+      "phone": "(202) 224-5842",
+      "website": "https://www.rounds.senate.gov",
+      "address": "502 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "tn-gov",
+      "name": "Bill Lee",
+      "office": "Governor",
+      "state": "TN",
+      "party": "R",
+      "phone": "(615) 741-2001",
+      "website": "https://www.tn.gov/governor.html",
+      "address": "State Capitol, Nashville, TN 37243"
+    },
+    {
+      "id": "tn-ag",
+      "name": "Jonathan Skrmetti",
+      "office": "Attorney General",
+      "state": "TN",
+      "party": "R",
+      "phone": "(615) 741-3491",
+      "website": "https://www.tn.gov/attorneygeneral.html",
+      "address": "P.O. Box 20207, Nashville, TN 37202"
+    },
+    {
+      "id": "tn-sen-1",
+      "name": "Marsha Blackburn",
+      "office": "U.S. Senator",
+      "state": "TN",
+      "party": "R",
+      "phone": "(202) 224-3344",
+      "website": "https://www.blackburn.senate.gov",
+      "address": "357 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "tn-sen-2",
+      "name": "Bill Hagerty",
+      "office": "U.S. Senator",
+      "state": "TN",
+      "party": "R",
+      "phone": "(202) 224-4944",
+      "website": "https://www.hagerty.senate.gov",
+      "address": "248 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "tx-gov",
+      "name": "Greg Abbott",
+      "office": "Governor",
+      "state": "TX",
+      "party": "R",
+      "phone": "(512) 463-2000",
+      "website": "https://gov.texas.gov",
+      "address": "State Capitol, P.O. Box 12428, Austin, TX 78711"
+    },
+    {
+      "id": "tx-ag",
+      "name": "Ken Paxton",
+      "office": "Attorney General",
+      "state": "TX",
+      "party": "R",
+      "phone": "(512) 463-2100",
+      "website": "https://www.texasattorneygeneral.gov",
+      "address": "P.O. Box 12548, Austin, TX 78711"
+    },
+    {
+      "id": "tx-sen-1",
+      "name": "John Cornyn",
+      "office": "U.S. Senator",
+      "state": "TX",
+      "party": "R",
+      "phone": "(202) 224-2934",
+      "website": "https://www.cornyn.senate.gov",
+      "address": "517 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "tx-sen-2",
+      "name": "Ted Cruz",
+      "office": "U.S. Senator",
+      "state": "TX",
+      "party": "R",
+      "phone": "(202) 224-5922",
+      "website": "https://www.cruz.senate.gov",
+      "address": "127A Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ut-gov",
+      "name": "Spencer Cox",
+      "office": "Governor",
+      "state": "UT",
+      "party": "R",
+      "phone": "(801) 538-1000",
+      "website": "https://governor.utah.gov",
+      "address": "State Capitol, Suite 200, Salt Lake City, UT 84114"
+    },
+    {
+      "id": "ut-ag",
+      "name": "Sean Reyes",
+      "office": "Attorney General",
+      "state": "UT",
+      "party": "R",
+      "phone": "(801) 538-9600",
+      "website": "https://attorneygeneral.utah.gov",
+      "address": "350 N. State Street, Suite 230, Salt Lake City, UT 84114"
+    },
+    {
+      "id": "ut-sen-1",
+      "name": "Mike Lee",
+      "office": "U.S. Senator",
+      "state": "UT",
+      "party": "R",
+      "phone": "(202) 224-5444",
+      "website": "https://www.lee.senate.gov",
+      "address": "361A Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "ut-sen-2",
+      "name": "Mitt Romney",
+      "office": "U.S. Senator",
+      "state": "UT",
+      "party": "R",
+      "phone": "(202) 224-5251",
+      "website": "https://www.romney.senate.gov",
+      "address": "354 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "vt-gov",
+      "name": "Phil Scott",
+      "office": "Governor",
+      "state": "VT",
+      "party": "R",
+      "phone": "(802) 828-3333",
+      "website": "https://governor.vermont.gov",
+      "address": "109 State Street, Pavilion, Montpelier, VT 05609"
+    },
+    {
+      "id": "vt-ag",
+      "name": "Charity Clark",
+      "office": "Attorney General",
+      "state": "VT",
+      "party": "D",
+      "phone": "(802) 828-3171",
+      "website": "https://ago.vermont.gov",
+      "address": "109 State Street, Montpelier, VT 05609"
+    },
+    {
+      "id": "vt-sen-1",
+      "name": "Bernie Sanders",
+      "office": "U.S. Senator",
+      "state": "VT",
+      "party": "I",
+      "phone": "(202) 224-5141",
+      "website": "https://www.sanders.senate.gov",
+      "address": "332 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "vt-sen-2",
+      "name": "Peter Welch",
+      "office": "U.S. Senator",
+      "state": "VT",
+      "party": "D",
+      "phone": "(202) 224-4242",
+      "website": "https://www.welch.senate.gov",
+      "address": "124 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "va-gov",
+      "name": "Glenn Youngkin",
+      "office": "Governor",
+      "state": "VA",
+      "party": "R",
+      "phone": "(804) 786-2211",
+      "website": "https://www.governor.virginia.gov",
+      "address": "State Capitol, P.O. Box 1475, Richmond, VA 23218"
+    },
+    {
+      "id": "va-ag",
+      "name": "Jason Miyares",
+      "office": "Attorney General",
+      "state": "VA",
+      "party": "R",
+      "phone": "(804) 786-2071",
+      "website": "https://www.oag.state.va.us",
+      "address": "202 N. 9th Street, Richmond, VA 23219"
+    },
+    {
+      "id": "va-sen-1",
+      "name": "Mark Warner",
+      "office": "U.S. Senator",
+      "state": "VA",
+      "party": "D",
+      "phone": "(202) 224-2023",
+      "website": "https://www.warner.senate.gov",
+      "address": "703 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "va-sen-2",
+      "name": "Tim Kaine",
+      "office": "U.S. Senator",
+      "state": "VA",
+      "party": "D",
+      "phone": "(202) 224-4024",
+      "website": "https://www.kaine.senate.gov",
+      "address": "231 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wa-gov",
+      "name": "Jay Inslee",
+      "office": "Governor",
+      "state": "WA",
+      "party": "D",
+      "phone": "(360) 902-4111",
+      "website": "https://www.governor.wa.gov",
+      "address": "P.O. Box 40002, Olympia, WA 98504"
+    },
+    {
+      "id": "wa-ag",
+      "name": "Bob Ferguson",
+      "office": "Attorney General",
+      "state": "WA",
+      "party": "D",
+      "phone": "(360) 753-6200",
+      "website": "https://www.atg.wa.gov",
+      "address": "P.O. Box 40100, Olympia, WA 98504"
+    },
+    {
+      "id": "wa-sen-1",
+      "name": "Patty Murray",
+      "office": "U.S. Senator",
+      "state": "WA",
+      "party": "D",
+      "phone": "(202) 224-2621",
+      "website": "https://www.murray.senate.gov",
+      "address": "154 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wa-sen-2",
+      "name": "Maria Cantwell",
+      "office": "U.S. Senator",
+      "state": "WA",
+      "party": "D",
+      "phone": "(202) 224-3441",
+      "website": "https://www.cantwell.senate.gov",
+      "address": "511 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wv-gov",
+      "name": "Jim Justice",
+      "office": "Governor",
+      "state": "WV",
+      "party": "R",
+      "phone": "(304) 558-2000",
+      "website": "https://governor.wv.gov",
+      "address": "State Capitol, 1900 Kanawha Blvd. E., Charleston, WV 25305"
+    },
+    {
+      "id": "wv-ag",
+      "name": "Patrick Morrisey",
+      "office": "Attorney General",
+      "state": "WV",
+      "party": "R",
+      "phone": "(304) 558-2021",
+      "website": "https://ago.wv.gov",
+      "address": "State Capitol, Building 1, Room E-26, Charleston, WV 25305"
+    },
+    {
+      "id": "wv-sen-1",
+      "name": "Joe Manchin",
+      "office": "U.S. Senator",
+      "state": "WV",
+      "party": "D",
+      "phone": "(202) 224-3954",
+      "website": "https://www.manchin.senate.gov",
+      "address": "306 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wv-sen-2",
+      "name": "Shelley Moore Capito",
+      "office": "U.S. Senator",
+      "state": "WV",
+      "party": "R",
+      "phone": "(202) 224-6472",
+      "website": "https://www.capito.senate.gov",
+      "address": "172 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wi-gov",
+      "name": "Tony Evers",
+      "office": "Governor",
+      "state": "WI",
+      "party": "D",
+      "phone": "(608) 266-1212",
+      "website": "https://evers.wi.gov",
+      "address": "State Capitol, P.O. Box 7863, Madison, WI 53707"
+    },
+    {
+      "id": "wi-ag",
+      "name": "Josh Kaul",
+      "office": "Attorney General",
+      "state": "WI",
+      "party": "D",
+      "phone": "(608) 266-1221",
+      "website": "https://www.doj.state.wi.us",
+      "address": "P.O. Box 7857, Madison, WI 53707"
+    },
+    {
+      "id": "wi-sen-1",
+      "name": "Ron Johnson",
+      "office": "U.S. Senator",
+      "state": "WI",
+      "party": "R",
+      "phone": "(202) 224-5323",
+      "website": "https://www.ronjohnson.senate.gov",
+      "address": "328 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wi-sen-2",
+      "name": "Tammy Baldwin",
+      "office": "U.S. Senator",
+      "state": "WI",
+      "party": "D",
+      "phone": "(202) 224-5653",
+      "website": "https://www.baldwin.senate.gov",
+      "address": "709 Hart Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wy-gov",
+      "name": "Mark Gordon",
+      "office": "Governor",
+      "state": "WY",
+      "party": "R",
+      "phone": "(307) 777-7434",
+      "website": "https://governor.wyo.gov",
+      "address": "State Capitol, 200 W. 24th Street, Cheyenne, WY 82002"
+    },
+    {
+      "id": "wy-ag",
+      "name": "Bridget Hill",
+      "office": "Attorney General",
+      "state": "WY",
+      "party": "R",
+      "phone": "(307) 777-7841",
+      "website": "https://ag.wyo.gov",
+      "address": "2320 Capitol Avenue, Cheyenne, WY 82002"
+    },
+    {
+      "id": "wy-sen-1",
+      "name": "John Barrasso",
+      "office": "U.S. Senator",
+      "state": "WY",
+      "party": "R",
+      "phone": "(202) 224-6441",
+      "website": "https://www.barrasso.senate.gov",
+      "address": "307 Dirksen Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "wy-sen-2",
+      "name": "Cynthia Lummis",
+      "office": "U.S. Senator",
+      "state": "WY",
+      "party": "R",
+      "phone": "(202) 224-3424",
+      "website": "https://www.lummis.senate.gov",
+      "address": "124 Russell Senate Office Building, Washington, DC 20510"
+    },
+    {
+      "id": "dc-mayor",
+      "name": "Muriel Bowser",
+      "office": "Mayor",
+      "state": "DC",
+      "party": "D",
+      "phone": "(202) 727-2643",
+      "website": "https://mayor.dc.gov",
+      "address": "1350 Pennsylvania Avenue NW, Washington, DC 20004"
+    },
+    {
+      "id": "dc-ag",
+      "name": "Brian Schwalb",
+      "office": "Attorney General",
+      "state": "DC",
+      "party": "D",
+      "phone": "(202) 727-3400",
+      "website": "https://oag.dc.gov",
+      "address": "400 6th Street NW, Washington, DC 20001"
+    }
+  ],
+  "lastUpdated": "2024-01-15",
+  "updateInstructions": "To update this file: 1) Edit the JSON directly with new official information. 2) Use the official's state website or senate.gov/house.gov to verify current contact information. 3) Update the lastUpdated field with the current date. 4) Validate JSON syntax before saving."
+}

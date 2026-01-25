@@ -1,0 +1,117 @@
+.official-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.official-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.official-card-info {
+  flex: 1;
+}
+
+.official-card-name {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-primary);
+}
+
+.official-card-office {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.official-card-party {
+  display: inline-block;
+  padding: 2px var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  border-radius: var(--radius-full);
+}
+
+.party-democrat {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.party-republican {
+  background-color: #fce8e6;
+  color: #d93025;
+}
+
+.party-independent {
+  background-color: #e8f5e9;
+  color: #137333;
+}
+
+.official-card-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.official-card-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.official-card-label {
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  min-width: 60px;
+}
+
+.official-card-address {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.official-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.official-card-btn {
+  flex: 1;
+  min-width: 80px;
+}
+
+.official-card-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.official-card-log-btn {
+  width: 100%;
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  background-color: var(--color-accent-light);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.official-card-log-btn:hover {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+@media (min-width: 640px) {
+  .official-card-btn {
+    flex: 0 1 auto;
+  }
+}

@@ -1,0 +1,56 @@
+.privacy-page {
+  padding-top: var(--spacing-xl);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.privacy-content {
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+}
+
+.privacy-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.privacy-section:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-section h2 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.privacy-section p {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-secondary);
+}
+
+.privacy-section ul {
+  list-style: disc;
+  padding-left: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-secondary);
+}
+
+.privacy-section li {
+  margin-bottom: var(--spacing-sm);
+}
+
+.privacy-section li strong {
+  color: var(--color-text-primary);
+}
+
+.privacy-updated {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  font-style: italic;
+}
+
+.privacy-back {
+  margin-top: var(--spacing-xl);
+  text-align: center;
+}

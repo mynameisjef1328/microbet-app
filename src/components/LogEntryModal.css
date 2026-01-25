@@ -1,0 +1,46 @@
+.log-entry-modal {
+  width: 100%;
+  max-width: 450px;
+}
+
+.log-entry-official {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.log-entry-official-name {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.log-entry-official-office {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.log-entry-char-count {
+  display: block;
+  text-align: right;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-xs);
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+}
+
+.modal-close svg {
+  width: 20px;
+  height: 20px;
+}

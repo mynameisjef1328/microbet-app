@@ -1,0 +1,150 @@
+.log-page {
+  padding-top: var(--spacing-xl);
+}
+
+.log-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.log-header-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.log-header-actions .btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.log-header-actions .btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.log-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.log-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.log-entry-info {
+  flex: 1;
+}
+
+.log-entry-official {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.log-entry-office {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.log-entry-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.log-entry-delete:hover {
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.log-entry-delete svg {
+  width: 18px;
+  height: 18px;
+}
+
+.log-entry-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.log-entry-badges {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.log-entry-datetime {
+  display: flex;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.log-entry-notes {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border-light);
+  line-height: 1.5;
+}
+
+.log-tips {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.log-tip {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.log-tip-icon {
+  font-size: var(--font-size-xl);
+  flex-shrink: 0;
+}
+
+.log-tip-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.log-tip-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .log-header-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 768px) {
+  .log-tips {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
