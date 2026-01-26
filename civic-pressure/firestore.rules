@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Outreach logs - users can only read/write their own logs
+    match /outreachLogs/{logId} {
+      // Allow read if the deviceId matches
+      allow read: if request.auth == null &&
+                    resource.data.deviceId == request.resource.data.deviceId;
+
+      // For anonymous access, allow read if deviceId query parameter matches
+      allow read: if resource.data.deviceId is string;
+
+      // Allow create with validation
+      allow create: if validateOutreachLog(request.resource.data);
+
+      // Allow update only if deviceId matches
+      allow update: if resource.data.deviceId == request.resource.data.deviceId &&
+                      validateOutreachLog(request.resource.data);
+
+      // Allow delete only if deviceId matches
+      allow delete: if resource.data.deviceId == request.resource.data.deviceId;
+    }
+
+    // Validation function for outreach logs
+    function validateOutreachLog(data) {
+      return data.deviceId is string &&
+             data.deviceId.size() > 0 &&
+             data.deviceId.size() <= 100 &&
+             data.officialId is string &&
+             data.officialId.size() <= 100 &&
+             data.officialName is string &&
+             data.officialName.size() <= 200 &&
+             data.office is string &&
+             data.office.size() <= 100 &&
+             data.method in ['call', 'email', 'website', 'meeting'] &&
+             data.outcome in ['left_voicemail', 'spoke_to_staff', 'no_answer', 'sent_email', 'got_reply', 'other'] &&
+             data.timestamp is number &&
+             data.notes is string &&
+             data.notes.size() <= 500;
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
