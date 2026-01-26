@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Pressure - Lawful Civic Engagement</title>
+  <style>
+    :root {
+      --color-bg: #fafafa;
+      --color-surface: #ffffff;
+      --color-text: #1a1a2e;
+      --color-text-secondary: #666;
+      --color-primary: #2563eb;
+      --color-primary-hover: #1d4ed8;
+      --color-border: #e2e8f0;
+      --color-success: #16a34a;
+      --color-democrat: #3b82f6;
+      --color-republican: #ef4444;
+      --color-independent: #8b5cf6;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-width: 960px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text); line-height: 1.6; }
+
+    .app-container { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner { max-width: var(--max-width); margin: 0 auto; }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 50%;
+      font-size: 0.875rem;
+      font-weight: bold;
+    }
+    .nav { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .nav-link {
+      padding: 0.5rem 1rem;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .nav-link:hover { background: var(--color-border); color: var(--color-text); }
+    .nav-link.active { background: var(--color-primary); color: white; }
+
+    .main { flex: 1; padding: 1.5rem 1rem; max-width: var(--max-width); margin: 0 auto; width: 100%; }
+
+    .footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .footer-tagline { color: var(--color-text-secondary); font-size: 0.8125rem; }
+
+    .page { display: none; animation: fadeIn 0.2s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+
+    .hero { text-align: center; padding: 2rem 0 1.5rem; }
+    .hero h1 { font-size: 2rem; margin-bottom: 0.75rem; }
+    .hero-subtitle { color: var(--color-text-secondary); max-width: 500px; margin: 0 auto; }
+
+    .location-picker {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .input-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    input, select, textarea {
+      padding: 0.625rem 0.875rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    #zip-input { width: 120px; }
+    #state-select { width: 200px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--color-primary); color: white; }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary { background: var(--color-border); color: var(--color-text); }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-small { padding: 0.375rem 0.75rem; font-size: 0.8125rem; }
+
+    .current-location {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: #f0f9ff;
+      border-radius: var(--radius-sm);
+      color: var(--color-primary);
+    }
+
+    .officials-grid { display: grid; gap: 1rem; }
+    @media (min-width: 640px) { .officials-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .official-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border);
+    }
+    .official-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; }
+    .official-name { font-size: 1.0625rem; font-weight: 600; }
+    .party-badge {
+      font-size: 0.6875rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .party-d { background: #dbeafe; color: var(--color-democrat); }
+    .party-r { background: #fee2e2; color: var(--color-republican); }
+    .party-i { background: #ede9fe; color: var(--color-independent); }
+    .official-office { color: var(--color-text-secondary); font-size: 0.875rem; margin-bottom: 0.25rem; }
+    .official-phone { font-size: 0.875rem; margin-bottom: 1rem; }
+    .official-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .official-actions .btn { flex: 1; min-width: 70px; }
+
+    .tips-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 2rem;
+    }
+    .tips-card h3 { font-size: 1rem; margin-bottom: 0.75rem; color: #92400e; }
+    .tips-card ul { list-style: none; }
+    .tips-card li {
+      font-size: 0.875rem;
+      color: #78350f;
+      padding-left: 1.25rem;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+    .tips-card li::before { content: '>'; position: absolute; left: 0; color: #d97706; }
+
+    .scripts-list { display: flex; flex-direction: column; gap: 1rem; }
+    .script-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+    .script-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .script-header h3 { font-size: 1rem; font-weight: 600; }
+    .expand-icon { font-size: 1.5rem; color: var(--color-text-secondary); }
+    .script-description { padding: 0 1.25rem 1rem; color: var(--color-text-secondary); font-size: 0.875rem; }
+    .script-content {
+      display: none;
+      border-top: 1px solid var(--color-border);
+      padding: 1.25rem;
+      background: #fafafa;
+    }
+    .script-content.open { display: block; }
+    .script-output {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .script-output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .script-output-header h4 { font-size: 0.875rem; font-weight: 600; }
+    .script-text { font-size: 0.875rem; white-space: pre-wrap; line-height: 1.6; }
+
+    .logs-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .log-entry {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+    .log-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; }
+    .log-header h3 { font-size: 1rem; font-weight: 600; }
+    .log-date { font-size: 0.8125rem; color: var(--color-text-secondary); }
+    .log-office { font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: 0.5rem; }
+    .log-details { display: flex; gap: 0.75rem; font-size: 0.8125rem; }
+    .log-method, .log-outcome { padding: 0.25rem 0.625rem; background: var(--color-border); border-radius: var(--radius-sm); }
+    .log-notes { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-text-secondary); font-style: italic; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .stat-card.highlight { background: #f0fdf4; border-color: #86efac; }
+    .stat-value { display: block; font-size: 2rem; font-weight: 600; }
+    .stat-card.highlight .stat-value { color: var(--color-success); }
+    .stat-label { font-size: 0.8125rem; color: var(--color-text-secondary); }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .modal-subtitle { color: var(--color-text-secondary); font-size: 0.875rem; margin-bottom: 1.25rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.375rem; color: var(--color-text-secondary); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; }
+    .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .modal-actions .btn { flex: 1; }
+
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--color-text-secondary); }
+
+    .content-section { margin-bottom: 2rem; }
+    .content-section h2 { font-size: 1.125rem; margin-bottom: 0.75rem; }
+    .content-section ul, .content-section ol { margin-left: 1.25rem; margin-bottom: 1rem; }
+    .content-section li { margin-bottom: 0.5rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a2e;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-md);
+      z-index: 300;
+      display: none;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    @media (min-width: 768px) {
+      .header .header-inner { display: flex; align-items: center; justify-content: space-between; }
+      .nav { margin-top: 0; }
+      .main { padding: 2rem; }
+      .hero h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-inner">
+        <a href="#" class="logo" onclick="showPage('home'); return false;">
+          <span class="logo-icon">!</span>
+          Civic Pressure
+        </a>
+        <nav class="nav">
+          <button class="nav-link active" data-page="home">Home</button>
+          <button class="nav-link" data-page="scripts">Scripts</button>
+          <button class="nav-link" data-page="log">Log</button>
+          <button class="nav-link" data-page="dashboard">Dashboard</button>
+          <button class="nav-link" data-page="about">About</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Home Page -->
+      <div id="page-home" class="page active">
+        <div class="hero">
+          <h1>Civic Pressure</h1>
+          <p class="hero-subtitle">Turn concern into calm, lawful civic action. Find your officials, use effective scripts, and track your outreach.</p>
+        </div>
+
+        <div class="location-picker">
+          <div class="input-group">
+            <input type="text" id="zip-input" placeholder="ZIP code" maxlength="5" pattern="[0-9]*">
+            <button class="btn btn-primary" onclick="lookupZip()">Find Officials</button>
+            <span style="color: var(--color-text-secondary); padding: 0.625rem;">or</span>
+            <select id="state-select" onchange="selectState(this.value)">
+              <option value="">Select state...</option>
+            </select>
+          </div>
+          <div id="current-location" class="current-location" style="display: none;"></div>
+        </div>
+
+        <section id="officials-section" style="display: none;">
+          <h2>Your Officials</h2>
+          <div id="officials-grid" class="officials-grid"></div>
+        </section>
+
+        <aside class="tips-card">
+          <h3>How to Be Effective</h3>
+          <ul>
+            <li><strong>Be specific.</strong> Clearly state your concern and what action you want.</li>
+            <li><strong>Be polite.</strong> Hostility reduces your message's impact.</li>
+            <li><strong>Request a written response.</strong> This creates accountability.</li>
+            <li><strong>Log everything.</strong> Track your outreach for follow-up.</li>
+            <li><strong>Avoid threats.</strong> Keep communication lawful and civil.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Scripts Page -->
+      <div id="page-scripts" class="page">
+        <h1>Outreach Scripts</h1>
+        <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Professional templates for effective civic communication. Click to expand, fill in details, and copy.</p>
+        <div id="scripts-list" class="scripts-list"></div>
+      </div>
+
+      <!-- Log Page -->
+      <div id="page-log" class="page">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+          <h1>Outreach Log</h1>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary btn-small" onclick="exportCSV()">Export CSV</button>
+            <button class="btn btn-primary btn-small" onclick="openLogModal()">+ Add Entry</button>
+          </div>
+        </div>
+        <div id="logs-list" class="logs-list"></div>
+        <div id="logs-empty" class="empty-state">
+          <p>No outreach logged yet.</p>
+          <p style="margin-top: 0.5rem;">After contacting an official, log it here to track your civic engagement.</p>
+        </div>
+      </div>
+
+      <!-- Dashboard Page -->
+      <div id="page-dashboard" class="page">
+        <h1>Dashboard</h1>
+        <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Track your civic engagement over time.</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span id="stat-week" class="stat-value">0</span>
+            <span class="stat-label">This Week</span>
+          </div>
+          <div class="stat-card">
+            <span id="stat-month" class="stat-value">0</span>
+            <span class="stat-label">This Month</span>
+          </div>
+          <div class="stat-card">
+            <span id="stat-total" class="stat-value">0</span>
+            <span class="stat-label">Total Actions</span>
+          </div>
+          <div class="stat-card highlight">
+            <span id="stat-responses" class="stat-value">0</span>
+            <span class="stat-label">Responses</span>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <h2>By Method</h2>
+          <div id="breakdown-method" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;"></div>
+        </div>
+      </div>
+
+      <!-- About Page -->
+      <div id="page-about" class="page">
+        <h1>About Civic Pressure</h1>
+
+        <div class="content-section">
+          <h2>Our Purpose</h2>
+          <p>Civic Pressure helps citizens turn concern into calm, lawful civic action. We believe democracy works best when people engage with their representatives in a constructive, persistent, and documented way.</p>
+        </div>
+
+        <div class="content-section">
+          <h2>What This Tool Does</h2>
+          <ul>
+            <li><strong>Find your officials:</strong> Enter your ZIP code or select your state to see your Governor, Attorney General, and U.S. Senators.</li>
+            <li><strong>Use effective scripts:</strong> Templates help you communicate clearly and professionally.</li>
+            <li><strong>Log your outreach:</strong> Track every contact including method, outcome, and notes.</li>
+            <li><strong>See your impact:</strong> The dashboard shows your engagement over time.</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h2>Our Values</h2>
+          <ul>
+            <li><strong>Nonviolence:</strong> We promote lawful, peaceful civic engagement.</li>
+            <li><strong>Persistence:</strong> Change happens when citizens consistently show up.</li>
+            <li><strong>Accountability:</strong> Request written responses and track outcomes.</li>
+            <li><strong>Privacy:</strong> Minimal data collection, stored locally in your browser.</li>
+            <li><strong>Nonpartisan:</strong> Civic engagement is everyone's right and responsibility.</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h2>Privacy</h2>
+          <p>All data is stored locally in your browser using localStorage. Nothing is sent to external servers. You can clear your data at any time by clearing your browser's local storage.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-tagline">Calm, lawful civic engagement for everyone.</p>
+    </footer>
+  </div>
+
+  <!-- Log Modal -->
+  <div id="log-modal" class="modal-overlay">
+    <div class="modal">
+      <h2>Log Outreach</h2>
+      <p class="modal-subtitle">Record your civic action</p>
+
+      <div class="form-group">
+        <label for="log-official">Official</label>
+        <select id="log-official"></select>
+      </div>
+
+      <div class="form-group">
+        <label for="log-method">Method</label>
+        <select id="log-method">
+          <option value="call">Phone Call</option>
+          <option value="email">Email</option>
+          <option value="website">Website Form</option>
+          <option value="meeting">In-Person/Meeting</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="log-outcome">Outcome</label>
+        <select id="log-outcome">
+          <option value="left_voicemail">Left Voicemail</option>
+          <option value="spoke_staff">Spoke to Staff</option>
+          <option value="spoke_official">Spoke to Official</option>
+          <option value="no_answer">No Answer</option>
+          <option value="sent_email">Sent Email</option>
+          <option value="got_reply">Got Reply</option>
+          <option value="submitted_form">Submitted Form</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="log-notes">Notes (optional)</label>
+        <textarea id="log-notes" rows="3" maxlength="500" placeholder="Any additional details..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeLogModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveLog()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Data
+    const STATES = {
+      "AL": { "name": "Alabama", "zipPrefixes": ["350", "351", "352", "354", "355", "356", "357", "358", "359", "360", "361", "362", "363", "364", "365", "366", "367", "368", "369"] },
+      "AK": { "name": "Alaska", "zipPrefixes": ["995", "996", "997", "998", "999"] },
+      "AZ": { "name": "Arizona", "zipPrefixes": ["850", "851", "852", "853", "855", "856", "857", "859", "860", "863", "864", "865"] },
+      "AR": { "name": "Arkansas", "zipPrefixes": ["716", "717", "718", "719", "720", "721", "722", "723", "724", "725", "726", "727", "728", "729"] },
+      "CA": { "name": "California", "zipPrefixes": ["900", "901", "902", "903", "904", "905", "906", "907", "908", "910", "911", "912", "913", "914", "915", "916", "917", "918", "919", "920", "921", "922", "923", "924", "925", "926", "927", "928", "930", "931", "932", "933", "934", "935", "936", "937", "938", "939", "940", "941", "942", "943", "944", "945", "946", "947", "948", "949", "950", "951", "952", "953", "954", "955", "956", "957", "958", "959", "960", "961"] },
+      "CO": { "name": "Colorado", "zipPrefixes": ["800", "801", "802", "803", "804", "805", "806", "807", "808", "809", "810", "811", "812", "813", "814", "815", "816"] },
+      "CT": { "name": "Connecticut", "zipPrefixes": ["060", "061", "062", "063", "064", "065", "066", "067", "068", "069"] },
+      "DE": { "name": "Delaware", "zipPrefixes": ["197", "198", "199"] },
+      "FL": { "name": "Florida", "zipPrefixes": ["320", "321", "322", "323", "324", "325", "326", "327", "328", "329", "330", "331", "332", "333", "334", "335", "336", "337", "338", "339", "341", "342", "344", "346", "347", "349"] },
+      "GA": { "name": "Georgia", "zipPrefixes": ["300", "301", "302", "303", "304", "305", "306", "307", "308", "309", "310", "311", "312", "313", "314", "315", "316", "317", "318", "319", "398", "399"] },
+      "HI": { "name": "Hawaii", "zipPrefixes": ["967", "968"] },
+      "ID": { "name": "Idaho", "zipPrefixes": ["832", "833", "834", "835", "836", "837", "838"] },
+      "IL": { "name": "Illinois", "zipPrefixes": ["600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "610", "611", "612", "613", "614", "615", "616", "617", "618", "619", "620", "622", "623", "624", "625", "626", "627", "628", "629"] },
+      "IN": { "name": "Indiana", "zipPrefixes": ["460", "461", "462", "463", "464", "465", "466", "467", "468", "469", "470", "471", "472", "473", "474", "475", "476", "477", "478", "479"] },
+      "IA": { "name": "Iowa", "zipPrefixes": ["500", "501", "502", "503", "504", "505", "506", "507", "508", "509", "510", "511", "512", "513", "514", "515", "516", "520", "521", "522", "523", "524", "525", "526", "527", "528"] },
+      "KS": { "name": "Kansas", "zipPrefixes": ["660", "661", "662", "664", "665", "666", "667", "668", "669", "670", "671", "672", "673", "674", "675", "676", "677", "678", "679"] },
+      "KY": { "name": "Kentucky", "zipPrefixes": ["400", "401", "402", "403", "404", "405", "406", "407", "408", "409", "410", "411", "412", "413", "414", "415", "416", "417", "418", "420", "421", "422", "423", "424", "425", "426", "427"] },
+      "LA": { "name": "Louisiana", "zipPrefixes": ["700", "701", "703", "704", "705", "706", "707", "708", "710", "711", "712", "713", "714"] },
+      "ME": { "name": "Maine", "zipPrefixes": ["039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049"] },
+      "MD": { "name": "Maryland", "zipPrefixes": ["206", "207", "208", "209", "210", "211", "212", "214", "215", "216", "217", "218", "219"] },
+      "MA": { "name": "Massachusetts", "zipPrefixes": ["010", "011", "012", "013", "014", "015", "016", "017", "018", "019", "020", "021", "022", "023", "024", "025", "026", "027"] },
+      "MI": { "name": "Michigan", "zipPrefixes": ["480", "481", "482", "483", "484", "485", "486", "487", "488", "489", "490", "491", "492", "493", "494", "495", "496", "497", "498", "499"] },
+      "MN": { "name": "Minnesota", "zipPrefixes": ["550", "551", "553", "554", "555", "556", "557", "558", "559", "560", "561", "562", "563", "564", "565", "566", "567"] },
+      "MS": { "name": "Mississippi", "zipPrefixes": ["386", "387", "388", "389", "390", "391", "392", "393", "394", "395", "396", "397"] },
+      "MO": { "name": "Missouri", "zipPrefixes": ["630", "631", "633", "634", "635", "636", "637", "638", "639", "640", "641", "644", "645", "646", "647", "648", "649", "650", "651", "652", "653", "654", "655", "656", "657", "658"] },
+      "MT": { "name": "Montana", "zipPrefixes": ["590", "591", "592", "593", "594", "595", "596", "597", "598", "599"] },
+      "NE": { "name": "Nebraska", "zipPrefixes": ["680", "681", "683", "684", "685", "686", "687", "688", "689", "690", "691", "692", "693"] },
+      "NV": { "name": "Nevada", "zipPrefixes": ["889", "890", "891", "893", "894", "895", "897", "898"] },
+      "NH": { "name": "New Hampshire", "zipPrefixes": ["030", "031", "032", "033", "034", "035", "036", "037", "038"] },
+      "NJ": { "name": "New Jersey", "zipPrefixes": ["070", "071", "072", "073", "074", "075", "076", "077", "078", "079", "080", "081", "082", "083", "084", "085", "086", "087", "088", "089"] },
+      "NM": { "name": "New Mexico", "zipPrefixes": ["870", "871", "873", "874", "875", "877", "878", "879", "880", "881", "882", "883", "884"] },
+      "NY": { "name": "New York", "zipPrefixes": ["100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149"] },
+      "NC": { "name": "North Carolina", "zipPrefixes": ["270", "271", "272", "273", "274", "275", "276", "277", "278", "279", "280", "281", "282", "283", "284", "285", "286", "287", "288", "289"] },
+      "ND": { "name": "North Dakota", "zipPrefixes": ["580", "581", "582", "583", "584", "585", "586", "587", "588"] },
+      "OH": { "name": "Ohio", "zipPrefixes": ["430", "431", "432", "433", "434", "435", "436", "437", "438", "439", "440", "441", "442", "443", "444", "445", "446", "447", "448", "449", "450", "451", "452", "453", "454", "455", "456", "457", "458"] },
+      "OK": { "name": "Oklahoma", "zipPrefixes": ["730", "731", "734", "735", "736", "737", "738", "739", "740", "741", "743", "744", "745", "746", "747", "748", "749"] },
+      "OR": { "name": "Oregon", "zipPrefixes": ["970", "971", "972", "973", "974", "975", "976", "977", "978", "979"] },
+      "PA": { "name": "Pennsylvania", "zipPrefixes": ["150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196"] },
+      "RI": { "name": "Rhode Island", "zipPrefixes": ["028", "029"] },
+      "SC": { "name": "South Carolina", "zipPrefixes": ["290", "291", "292", "293", "294", "295", "296", "297", "298", "299"] },
+      "SD": { "name": "South Dakota", "zipPrefixes": ["570", "571", "572", "573", "574", "575", "576", "577"] },
+      "TN": { "name": "Tennessee", "zipPrefixes": ["370", "371", "372", "373", "374", "375", "376", "377", "378", "379", "380", "381", "382", "383", "384", "385"] },
+      "TX": { "name": "Texas", "zipPrefixes": ["750", "751", "752", "753", "754", "755", "756", "757", "758", "759", "760", "761", "762", "763", "764", "765", "766", "767", "768", "769", "770", "771", "772", "773", "774", "775", "776", "777", "778", "779", "780", "781", "782", "783", "784", "785", "786", "787", "788", "789", "790", "791", "792", "793", "794", "795", "796", "797", "798", "799"] },
+      "UT": { "name": "Utah", "zipPrefixes": ["840", "841", "842", "843", "844", "845", "846", "847"] },
+      "VT": { "name": "Vermont", "zipPrefixes": ["050", "051", "052", "053", "054", "056", "057", "058", "059"] },
+      "VA": { "name": "Virginia", "zipPrefixes": ["220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "240", "241", "242", "243", "244", "245", "246"] },
+      "WA": { "name": "Washington", "zipPrefixes": ["980", "981", "982", "983", "984", "985", "986", "988", "989", "990", "991", "992", "993", "994"] },
+      "WV": { "name": "West Virginia", "zipPrefixes": ["247", "248", "249", "250", "251", "252", "253", "254", "255", "256", "257", "258", "259", "260", "261", "262", "263", "264", "265", "266", "267", "268"] },
+      "WI": { "name": "Wisconsin", "zipPrefixes": ["530", "531", "532", "534", "535", "537", "538", "539", "540", "541", "542", "543", "544", "545", "546", "547", "548", "549"] },
+      "WY": { "name": "Wyoming", "zipPrefixes": ["820", "821", "822", "823", "824", "825", "826", "827", "828", "829", "830", "831"] }
+    };
+
+    const OFFICIALS = [
+      {id: "ca-gov", state: "CA", office: "Governor", name: "Gavin Newsom", party: "D", phone: "(916) 445-2841", website: "https://www.gov.ca.gov"},
+      {id: "ca-ag", state: "CA", office: "Attorney General", name: "Rob Bonta", party: "D", phone: "(916) 445-9555", website: "https://oag.ca.gov"},
+      {id: "ca-sen1", state: "CA", office: "U.S. Senator", name: "Alex Padilla", party: "D", phone: "(202) 224-3553", website: "https://www.padilla.senate.gov"},
+      {id: "ca-sen2", state: "CA", office: "U.S. Senator", name: "Adam Schiff", party: "D", phone: "(202) 224-3841", website: "https://www.schiff.senate.gov"},
+      {id: "ny-gov", state: "NY", office: "Governor", name: "Kathy Hochul", party: "D", phone: "(518) 474-8390", website: "https://www.governor.ny.gov"},
+      {id: "ny-ag", state: "NY", office: "Attorney General", name: "Letitia James", party: "D", phone: "(212) 416-8000", website: "https://ag.ny.gov"},
+      {id: "ny-sen1", state: "NY", office: "U.S. Senator", name: "Chuck Schumer", party: "D", phone: "(202) 224-6542", website: "https://www.schumer.senate.gov"},
+      {id: "ny-sen2", state: "NY", office: "U.S. Senator", name: "Kirsten Gillibrand", party: "D", phone: "(202) 224-4451", website: "https://www.gillibrand.senate.gov"},
+      {id: "tx-gov", state: "TX", office: "Governor", name: "Greg Abbott", party: "R", phone: "(512) 463-2000", website: "https://gov.texas.gov"},
+      {id: "tx-ag", state: "TX", office: "Attorney General", name: "Ken Paxton", party: "R", phone: "(512) 463-2100", website: "https://www.texasattorneygeneral.gov"},
+      {id: "tx-sen1", state: "TX", office: "U.S. Senator", name: "John Cornyn", party: "R", phone: "(202) 224-2934", website: "https://www.cornyn.senate.gov"},
+      {id: "tx-sen2", state: "TX", office: "U.S. Senator", name: "Ted Cruz", party: "R", phone: "(202) 224-5922", website: "https://www.cruz.senate.gov"},
+      {id: "fl-gov", state: "FL", office: "Governor", name: "Ron DeSantis", party: "R", phone: "(850) 717-9337", website: "https://www.flgov.com"},
+      {id: "fl-ag", state: "FL", office: "Attorney General", name: "Ashley Moody", party: "R", phone: "(850) 414-3300", website: "https://www.myfloridalegal.com"},
+      {id: "fl-sen1", state: "FL", office: "U.S. Senator", name: "Rick Scott", party: "R", phone: "(202) 224-5274", website: "https://www.rickscott.senate.gov"},
+      {id: "fl-sen2", state: "FL", office: "U.S. Senator", name: "Marco Rubio", party: "R", phone: "(202) 224-3041", website: "https://www.rubio.senate.gov"},
+      {id: "il-gov", state: "IL", office: "Governor", name: "JB Pritzker", party: "D", phone: "(217) 782-6830", website: "https://www.illinois.gov/government/governor"},
+      {id: "il-ag", state: "IL", office: "Attorney General", name: "Kwame Raoul", party: "D", phone: "(312) 814-3000", website: "https://illinoisattorneygeneral.gov"},
+      {id: "il-sen1", state: "IL", office: "U.S. Senator", name: "Dick Durbin", party: "D", phone: "(202) 224-2152", website: "https://www.durbin.senate.gov"},
+      {id: "il-sen2", state: "IL", office: "U.S. Senator", name: "Tammy Duckworth", party: "D", phone: "(202) 224-2854", website: "https://www.duckworth.senate.gov"},
+      {id: "pa-gov", state: "PA", office: "Governor", name: "Josh Shapiro", party: "D", phone: "(717) 787-2500", website: "https://www.governor.pa.gov"},
+      {id: "pa-ag", state: "PA", office: "Attorney General", name: "Michelle Henry", party: "D", phone: "(717) 787-3391", website: "https://www.attorneygeneral.gov"},
+      {id: "pa-sen1", state: "PA", office: "U.S. Senator", name: "John Fetterman", party: "D", phone: "(202) 224-4254", website: "https://www.fetterman.senate.gov"},
+      {id: "pa-sen2", state: "PA", office: "U.S. Senator", name: "Bob Casey", party: "D", phone: "(202) 224-6324", website: "https://www.casey.senate.gov"},
+      {id: "oh-gov", state: "OH", office: "Governor", name: "Mike DeWine", party: "R", phone: "(614) 644-4357", website: "https://governor.ohio.gov"},
+      {id: "oh-ag", state: "OH", office: "Attorney General", name: "Dave Yost", party: "R", phone: "(614) 466-4320", website: "https://www.ohioattorneygeneral.gov"},
+      {id: "oh-sen1", state: "OH", office: "U.S. Senator", name: "Sherrod Brown", party: "D", phone: "(202) 224-2315", website: "https://www.brown.senate.gov"},
+      {id: "oh-sen2", state: "OH", office: "U.S. Senator", name: "Bernie Moreno", party: "R", phone: "(202) 224-3353", website: "https://www.moreno.senate.gov"},
+      {id: "ga-gov", state: "GA", office: "Governor", name: "Brian Kemp", party: "R", phone: "(404) 656-1776", website: "https://gov.georgia.gov"},
+      {id: "ga-ag", state: "GA", office: "Attorney General", name: "Chris Carr", party: "R", phone: "(404) 656-3300", website: "https://law.georgia.gov"},
+      {id: "ga-sen1", state: "GA", office: "U.S. Senator", name: "Jon Ossoff", party: "D", phone: "(202) 224-3521", website: "https://www.ossoff.senate.gov"},
+      {id: "ga-sen2", state: "GA", office: "U.S. Senator", name: "Raphael Warnock", party: "D", phone: "(202) 224-3643", website: "https://www.warnock.senate.gov"},
+      {id: "mi-gov", state: "MI", office: "Governor", name: "Gretchen Whitmer", party: "D", phone: "(517) 373-3400", website: "https://www.michigan.gov/whitmer"},
+      {id: "mi-ag", state: "MI", office: "Attorney General", name: "Dana Nessel", party: "D", phone: "(517) 335-7622", website: "https://www.michigan.gov/ag"},
+      {id: "mi-sen1", state: "MI", office: "U.S. Senator", name: "Gary Peters", party: "D", phone: "(202) 224-6221", website: "https://www.peters.senate.gov"},
+      {id: "mi-sen2", state: "MI", office: "U.S. Senator", name: "Elissa Slotkin", party: "D", phone: "(202) 224-4822", website: "https://www.slotkin.senate.gov"},
+      {id: "az-gov", state: "AZ", office: "Governor", name: "Katie Hobbs", party: "D", phone: "(602) 542-4331", website: "https://azgovernor.gov"},
+      {id: "az-ag", state: "AZ", office: "Attorney General", name: "Kris Mayes", party: "D", phone: "(602) 542-5025", website: "https://www.azag.gov"},
+      {id: "az-sen1", state: "AZ", office: "U.S. Senator", name: "Kyrsten Sinema", party: "I", phone: "(202) 224-4521", website: "https://www.sinema.senate.gov"},
+      {id: "az-sen2", state: "AZ", office: "U.S. Senator", name: "Mark Kelly", party: "D", phone: "(202) 224-2235", website: "https://www.kelly.senate.gov"},
+      {id: "wa-gov", state: "WA", office: "Governor", name: "Bob Ferguson", party: "D", phone: "(360) 902-4111", website: "https://www.governor.wa.gov"},
+      {id: "wa-ag", state: "WA", office: "Attorney General", name: "Nick Brown", party: "D", phone: "(360) 753-6200", website: "https://www.atg.wa.gov"},
+      {id: "wa-sen1", state: "WA", office: "U.S. Senator", name: "Patty Murray", party: "D", phone: "(202) 224-2621", website: "https://www.murray.senate.gov"},
+      {id: "wa-sen2", state: "WA", office: "U.S. Senator", name: "Maria Cantwell", party: "D", phone: "(202) 224-3441", website: "https://www.cantwell.senate.gov"},
+      {id: "co-gov", state: "CO", office: "Governor", name: "Jared Polis", party: "D", phone: "(303) 866-2471", website: "https://www.colorado.gov/governor"},
+      {id: "co-ag", state: "CO", office: "Attorney General", name: "Phil Weiser", party: "D", phone: "(720) 508-6000", website: "https://coag.gov"},
+      {id: "co-sen1", state: "CO", office: "U.S. Senator", name: "Michael Bennet", party: "D", phone: "(202) 224-5852", website: "https://www.bennet.senate.gov"},
+      {id: "co-sen2", state: "CO", office: "U.S. Senator", name: "John Hickenlooper", party: "D", phone: "(202) 224-5941", website: "https://www.hickenlooper.senate.gov"},
+    ];
+
+    const SCRIPTS = [
+      {
+        id: 'investigation',
+        title: 'Request Investigation and Transparency',
+        description: 'Ask for an official investigation into a specific issue or incident.',
+        subject: 'Request for Investigation: {INCIDENT}',
+        callScript: `Hello, my name is {NAME} and I'm a constituent from {CITY}. I'm calling to request that your office investigate {INCIDENT}. This matter affects our community and deserves official attention and transparency. I would appreciate a written response outlining what steps your office will take. Thank you for your time.`,
+        emailScript: `Dear [Official],
+
+My name is {NAME} and I am a constituent from {CITY}. I am writing to formally request that your office investigate {INCIDENT}.
+
+This matter is of significant concern to our community because it affects public trust and accountability. I believe an official investigation is warranted to ensure transparency and proper oversight.
+
+Specifically, I am requesting:
+1. An official inquiry into the circumstances surrounding {INCIDENT}
+2. Public disclosure of findings
+3. Recommendations for preventing similar issues in the future
+
+I would appreciate a written response by {DATE} outlining what steps your office will take to address this request.
+
+Thank you for your attention to this important matter.
+
+Respectfully,
+{NAME}
+{CITY}`
+      },
+      {
+        id: 'foia',
+        title: 'Request FOIA/Public Records',
+        description: 'Submit a Freedom of Information Act or public records request.',
+        subject: 'Public Records Request: {INCIDENT}',
+        callScript: `Hello, my name is {NAME} and I'm a constituent from {CITY}. I'm calling to request public records related to {INCIDENT}. I understand there may be a formal process for this request, and I would like guidance on how to submit it properly. Can you provide me with the correct procedure and contact information? Thank you.`,
+        emailScript: `Dear [Official],
+
+Pursuant to the Freedom of Information Act (or applicable state public records law), I am requesting access to records related to {INCIDENT}.
+
+Specifically, I am requesting:
+1. All documents, communications, and correspondence related to {INCIDENT}
+2. Meeting minutes, reports, and decision records
+3. Any related budget documents or expenditure records
+
+Please provide these records in electronic format if available. If any records are withheld, please cite the specific exemption and provide a redacted version where possible.
+
+I am willing to pay reasonable fees for copying and processing. Please contact me if the estimated costs exceed $50.
+
+I expect a response within the timeframe required by law. Please confirm receipt of this request.
+
+Respectfully,
+{NAME}
+{CITY}
+Email: [your email]`
+      },
+      {
+        id: 'oversight',
+        title: 'Request Oversight Hearing',
+        description: 'Ask for a public hearing on an issue requiring legislative attention.',
+        subject: 'Request for Oversight Hearing on {INCIDENT}',
+        callScript: `Hello, my name is {NAME} from {CITY}. I'm calling to request that your office hold a public oversight hearing on {INCIDENT}. This issue requires legislative attention and public input. Many constituents share this concern, and we believe an open hearing would help ensure accountability. Can you tell me how such a request is typically processed? Thank you.`,
+        emailScript: `Dear [Official],
+
+I am writing to request that your office convene a public oversight hearing regarding {INCIDENT}.
+
+This matter warrants legislative attention for the following reasons:
+1. It affects a significant number of constituents
+2. There are unresolved questions that require public examination
+3. Stakeholders deserve an opportunity to provide testimony
+
+An oversight hearing would:
+- Ensure transparency and public accountability
+- Allow affected parties to share their experiences
+- Help identify potential legislative solutions
+
+I respectfully request that you schedule such a hearing by {DATE} and provide public notice so that interested constituents may attend or submit testimony.
+
+Thank you for your commitment to oversight and accountability.
+
+Respectfully,
+{NAME}
+{CITY}`
+      },
+      {
+        id: 'constituent',
+        title: 'Request Constituent Services Support',
+        description: 'Ask for help navigating a government agency or process.',
+        subject: 'Constituent Services Request: {ASK}',
+        callScript: `Hello, my name is {NAME} and I'm a constituent from {CITY}. I'm having difficulty with {ASK} and I'm hoping your constituent services team can help me navigate this process. I've been trying to resolve this since {DATE} without success. Can someone from your office assist me or point me to the right resources? Thank you.`,
+        emailScript: `Dear [Official],
+
+I am a constituent from {CITY} seeking assistance with {ASK}.
+
+I have been attempting to resolve this matter since {DATE}, but have encountered the following challenges:
+- [Describe specific obstacles]
+- [Note any agencies contacted]
+- [Mention any deadlines or urgency]
+
+I am requesting that your constituent services team:
+1. Help me understand the correct process
+2. Advocate on my behalf with the relevant agency if appropriate
+3. Provide guidance on next steps
+
+I have attached relevant documentation for your reference. Please contact me at your earliest convenience.
+
+Thank you for serving our community.
+
+Respectfully,
+{NAME}
+{CITY}
+Phone: [your phone]`
+      },
+      {
+        id: 'response',
+        title: 'Request Written Response and Timeline',
+        description: 'Follow up on a previous contact and request a formal response.',
+        subject: 'Follow-Up Request: Written Response Needed by {DATE}',
+        callScript: `Hello, my name is {NAME} from {CITY}. I previously contacted your office on {DATE} regarding {INCIDENT}, but I have not received a response. I'm calling to follow up and request a written response with a clear timeline for action. When can I expect to hear back? Thank you.`,
+        emailScript: `Dear [Official],
+
+I am following up on my previous communication dated {DATE} regarding {INCIDENT}.
+
+As of today, I have not received a substantive response to my inquiry. I understand your office handles many requests, but this matter remains important to me and other constituents.
+
+I am formally requesting:
+1. A written response addressing my original concerns
+2. A clear timeline for any actions your office will take
+3. The name of a staff member I can contact for updates
+
+If your office is unable to assist with this matter, please let me know so I can pursue other avenues.
+
+I would appreciate a response by {DATE}.
+
+Thank you for your attention to this follow-up request.
+
+Respectfully,
+{NAME}
+{CITY}`
+      },
+      {
+        id: 'accountability',
+        title: 'General Accountability Message',
+        description: 'Express concern and request action on an issue affecting your community.',
+        subject: 'Constituent Concern: {INCIDENT}',
+        callScript: `Hello, my name is {NAME} and I'm a constituent from {CITY}. I'm calling to express my concern about {INCIDENT} and to ask what your office is doing to address it. This issue matters to me and many others in our community. I would appreciate knowing your position and any actions being taken. Thank you for your service.`,
+        emailScript: `Dear [Official],
+
+I am writing as a concerned constituent from {CITY} regarding {INCIDENT}.
+
+This issue is important to our community because it affects [describe impact]. I believe elected officials have a responsibility to address matters like this with transparency and accountability.
+
+I am requesting that you:
+1. Share your position on this issue publicly
+2. Take concrete action to address constituent concerns
+3. Provide regular updates on progress
+
+I am committed to staying engaged on this issue and will be tracking your office's response. I hope we can work together toward a positive outcome for our community.
+
+Thank you for your public service and your attention to this matter.
+
+Respectfully,
+{NAME}
+{CITY}`
+      }
+    ];
+
+    // State
+    let currentState = null;
+    let logs = JSON.parse(localStorage.getItem('civicPressure_logs') || '[]');
+    let pendingLogOfficial = null;
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      initStateSelect();
+      initNavigation();
+      renderScripts();
+      renderLogs();
+      updateDashboard();
+
+      // Load saved state
+      const savedState = localStorage.getItem('civicPressure_state');
+      if (savedState) {
+        selectState(savedState);
+        document.getElementById('state-select').value = savedState;
+      }
+    });
+
+    function initStateSelect() {
+      const select = document.getElementById('state-select');
+      Object.entries(STATES)
+        .sort((a, b) => a[1].name.localeCompare(b[1].name))
+        .forEach(([code, info]) => {
+          const option = document.createElement('option');
+          option.value = code;
+          option.textContent = info.name;
+          select.appendChild(option);
+        });
+    }
+
+    function initNavigation() {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => showPage(link.dataset.page));
+      });
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+      document.querySelector(`[data-page="${page}"]`).classList.add('active');
+
+      if (page === 'dashboard') updateDashboard();
+    }
+
+    function lookupZip() {
+      const zip = document.getElementById('zip-input').value.trim();
+      if (zip.length < 3) {
+        showToast('Please enter at least 3 digits');
+        return;
+      }
+
+      const prefix = zip.substring(0, 3);
+      for (const [code, info] of Object.entries(STATES)) {
+        if (info.zipPrefixes.includes(prefix)) {
+          selectState(code);
+          document.getElementById('state-select').value = code;
+          return;
+        }
+      }
+      showToast('Could not find state for this ZIP code');
+    }
+
+    function selectState(stateCode) {
+      if (!stateCode) return;
+
+      currentState = stateCode;
+      localStorage.setItem('civicPressure_state', stateCode);
+
+      const stateName = STATES[stateCode]?.name || stateCode;
+      document.getElementById('current-location').style.display = 'block';
+      document.getElementById('current-location').textContent = `Showing officials for ${stateName}`;
+
+      renderOfficials(stateCode);
+    }
+
+    function renderOfficials(stateCode) {
+      const officials = OFFICIALS.filter(o => o.state === stateCode);
+      const grid = document.getElementById('officials-grid');
+      const section = document.getElementById('officials-section');
+
+      if (officials.length === 0) {
+        section.style.display = 'none';
+        showToast('No officials data for this state yet');
+        return;
+      }
+
+      section.style.display = 'block';
+      grid.innerHTML = officials.map(o => `
+        <div class="official-card">
+          <div class="official-header">
+            <span class="official-name">${o.name}</span>
+            <span class="party-badge party-${o.party.toLowerCase()}">${o.party}</span>
+          </div>
+          <div class="official-office">${o.office}</div>
+          <div class="official-phone">${o.phone}</div>
+          <div class="official-actions">
+            <a href="tel:${o.phone.replace(/[^0-9]/g, '')}" class="btn btn-primary btn-small" onclick="promptLog('${o.id}', 'call')">Call</a>
+            <a href="${o.website}" target="_blank" class="btn btn-secondary btn-small" onclick="promptLog('${o.id}', 'website')">Website</a>
+          </div>
+        </div>
+      `).join('');
+
+      updateLogOfficialSelect();
+    }
+
+    function promptLog(officialId, method) {
+      setTimeout(() => {
+        if (confirm('Would you like to log this outreach?')) {
+          pendingLogOfficial = officialId;
+          document.getElementById('log-method').value = method;
+          openLogModal();
+        }
+      }, 500);
+    }
+
+    function renderScripts() {
+      const list = document.getElementById('scripts-list');
+      list.innerHTML = SCRIPTS.map(s => `
+        <div class="script-card">
+          <button class="script-header" onclick="toggleScript('${s.id}')">
+            <h3>${s.title}</h3>
+            <span class="expand-icon" id="icon-${s.id}">+</span>
+          </button>
+          <p class="script-description">${s.description}</p>
+          <div class="script-content" id="content-${s.id}">
+            <div class="script-output">
+              <div class="script-output-header">
+                <h4>Call Script</h4>
+                <button class="btn btn-secondary btn-small" onclick="copyText(\`${s.callScript.replace(/`/g, '\\`')}\`)">Copy</button>
+              </div>
+              <div class="script-text">${s.callScript}</div>
+            </div>
+            <div class="script-output">
+              <div class="script-output-header">
+                <h4>Email Script</h4>
+                <button class="btn btn-secondary btn-small" onclick="copyText(\`${s.emailScript.replace(/`/g, '\\`')}\`)">Copy</button>
+              </div>
+              <p style="font-size: 0.875rem; margin-bottom: 0.5rem;"><strong>Subject:</strong> ${s.subject}</p>
+              <div class="script-text">${s.emailScript}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleScript(id) {
+      const content = document.getElementById(`content-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      content.classList.toggle('open');
+      icon.textContent = content.classList.contains('open') ? '−' : '+';
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard'));
+    }
+
+    function openLogModal() {
+      updateLogOfficialSelect();
+      if (pendingLogOfficial) {
+        document.getElementById('log-official').value = pendingLogOfficial;
+      }
+      document.getElementById('log-modal').classList.add('open');
+    }
+
+    function closeLogModal() {
+      document.getElementById('log-modal').classList.remove('open');
+      pendingLogOfficial = null;
+      document.getElementById('log-notes').value = '';
+    }
+
+    function updateLogOfficialSelect() {
+      const select = document.getElementById('log-official');
+      const officials = currentState ? OFFICIALS.filter(o => o.state === currentState) : OFFICIALS;
+      select.innerHTML = officials.map(o =>
+        `<option value="${o.id}">${o.name} (${o.office})</option>`
+      ).join('');
+    }
+
+    function saveLog() {
+      const officialId = document.getElementById('log-official').value;
+      const official = OFFICIALS.find(o => o.id === officialId);
+
+      const log = {
+        id: Date.now().toString(),
+        officialId,
+        officialName: official?.name || 'Unknown',
+        office: official?.office || '',
+        method: document.getElementById('log-method').value,
+        outcome: document.getElementById('log-outcome').value,
+        notes: document.getElementById('log-notes').value.trim(),
+        timestamp: new Date().toISOString()
+      };
+
+      logs.unshift(log);
+      localStorage.setItem('civicPressure_logs', JSON.stringify(logs));
+
+      closeLogModal();
+      renderLogs();
+      showToast('Outreach logged');
+    }
+
+    function renderLogs() {
+      const list = document.getElementById('logs-list');
+      const empty = document.getElementById('logs-empty');
+
+      if (logs.length === 0) {
+        list.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      list.innerHTML = logs.map(l => `
+        <div class="log-entry">
+          <div class="log-header">
+            <h3>${l.officialName}</h3>
+            <span class="log-date">${new Date(l.timestamp).toLocaleDateString()}</span>
+          </div>
+          <div class="log-office">${l.office}</div>
+          <div class="log-details">
+            <span class="log-method">${l.method}</span>
+            <span class="log-outcome">${l.outcome.replace(/_/g, ' ')}</span>
+          </div>
+          ${l.notes ? `<div class="log-notes">"${l.notes}"</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function updateDashboard() {
+      const now = new Date();
+      const weekAgo = new Date(now - 7 * 24 * 60 * 60 * 1000);
+      const monthAgo = new Date(now - 30 * 24 * 60 * 60 * 1000);
+
+      const weekCount = logs.filter(l => new Date(l.timestamp) > weekAgo).length;
+      const monthCount = logs.filter(l => new Date(l.timestamp) > monthAgo).length;
+      const responses = logs.filter(l => l.outcome === 'got_reply').length;
+
+      document.getElementById('stat-week').textContent = weekCount;
+      document.getElementById('stat-month').textContent = monthCount;
+      document.getElementById('stat-total').textContent = logs.length;
+      document.getElementById('stat-responses').textContent = responses;
+
+      // Method breakdown
+      const methods = {};
+      logs.forEach(l => {
+        methods[l.method] = (methods[l.method] || 0) + 1;
+      });
+
+      const methodDiv = document.getElementById('breakdown-method');
+      if (Object.keys(methods).length === 0) {
+        methodDiv.innerHTML = '<div style="padding: 1rem; color: var(--color-text-secondary);">No data yet</div>';
+      } else {
+        methodDiv.innerHTML = Object.entries(methods)
+          .sort((a, b) => b[1] - a[1])
+          .map(([method, count]) => `
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);">
+              <span>${method}</span>
+              <span style="font-weight: 600; color: var(--color-primary);">${count}</span>
+            </div>
+          `).join('');
+      }
+    }
+
+    function exportCSV() {
+      if (logs.length === 0) {
+        showToast('No logs to export');
+        return;
+      }
+
+      const headers = ['Date', 'Official', 'Office', 'Method', 'Outcome', 'Notes'];
+      const rows = logs.map(l => [
+        new Date(l.timestamp).toLocaleString(),
+        l.officialName,
+        l.office,
+        l.method,
+        l.outcome,
+        l.notes || ''
+      ]);
+
+      const csv = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `civic-pressure-logs-${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV downloaded');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
